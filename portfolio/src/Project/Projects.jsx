@@ -79,19 +79,6 @@ const caseStudyRoutes = {
   "vasitum dashboard": "/projects/vasitum-dashboard",
 };
 
-const projectOrder = [
-  "truedrive",
-  "easylearn",
-  "vides",
-  "rateex",
-  "portfolio",
-  "anpr",
-  "blogstory",
-  "vasitum dashboard",
-];
-const projectOrderIndex = new Map(
-  projectOrder.map((title, index) => [title, index]),
-);
 const normalizeProjectTitle = (title) =>
   title.trim().toLowerCase().replace(/[-_]+/g, " ");
 
@@ -100,14 +87,6 @@ const MotionDiv = motion.div;
 const Projects = () => {
   const { projects } = usePublicContent();
   const navigate = useNavigate();
-  const orderedProjects = [...projects].sort((left, right) => {
-    const leftIndex = projectOrderIndex.get(normalizeProjectTitle(left.title));
-    const rightIndex = projectOrderIndex.get(normalizeProjectTitle(right.title));
-    return (
-      (leftIndex ?? Number.MAX_SAFE_INTEGER) -
-      (rightIndex ?? Number.MAX_SAFE_INTEGER)
-    );
-  });
 
   return (
     <section id="projects" className="projects-section">
@@ -131,12 +110,12 @@ const Projects = () => {
 
         {/* Grid */}
         <div className="projects-grid">
-          {orderedProjects.length === 0 ? (
+          {projects.length === 0 ? (
             <p>
               No projects to display yet. Add some from the Admin Dashboard!
             </p>
           ) : (
-            orderedProjects.map((project, index) => {
+            projects.map((project, index) => {
               const mappedAssets = assetMap[project.title] || {
                 logo: "",
                 gradient: "default-gradient",

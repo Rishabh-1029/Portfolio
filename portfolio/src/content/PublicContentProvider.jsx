@@ -4,7 +4,7 @@ import { API_BASE_URL } from "../api.js";
 import { fallbackContent } from "./fallbackContent.js";
 import { PublicContentContext } from "./usePublicContent.js";
 
-const CACHE_KEY = "rishabh-portfolio-public-content-v1";
+const CACHE_KEY = "rishabh-portfolio-public-content-v2";
 const DEFAULT_REFRESH_DELAY_MS = 700;
 const DEFAULT_REQUEST_TIMEOUT_MS = 12000;
 
@@ -103,38 +103,6 @@ const normalizeContent = (content) => {
 };
 
 const DEFAULT_CONTENT = normalizeContent(fallbackContent);
-const PINNED_CASE_STUDY_TITLES = ["Portfolio", "RateEx"];
-
-const includePinnedCaseStudies = (projects) => {
-  const pinnedProjects = DEFAULT_CONTENT.projects.filter((project) =>
-    PINNED_CASE_STUDY_TITLES.includes(project.title),
-  );
-  const existingTitles = new Set(
-    projects.map((project) => project.title.trim().toLowerCase()),
-  );
-  const missingProjects = pinnedProjects.filter(
-    (project) => !existingTitles.has(project.title.toLowerCase()),
-  );
-
-  return missingProjects.length ? ordered([...projects, ...missingProjects]) : projects;
-};
-
-const mergeWithFallback = (content) => {
-  const normalized = normalizeContent(content);
-  const projects = normalized.projects.length
-    ? normalized.projects
-    : DEFAULT_CONTENT.projects;
-
-  return {
-    projects: includePinnedCaseStudies(projects),
-    skills: normalized.skills.length ? normalized.skills : DEFAULT_CONTENT.skills,
-    experiences: normalized.experiences.length
-      ? normalized.experiences
-      : DEFAULT_CONTENT.experiences,
-    blogs: normalized.blogs.length ? normalized.blogs : DEFAULT_CONTENT.blogs,
-  };
-};
-
 const readCache = () => {
   if (typeof window === "undefined") return null;
 
@@ -221,7 +189,10 @@ const fetchPublicContent = async (signal) => {
 };
 
 export const PublicContentProvider = ({ children }) => {
-  const [content, setContent] = useState(() => mergeWithFallback(readCache()));
+  const [content, setContent] = useState(() => {
+    const cachedContent = readCache();
+    return cachedContent ? normalizeContent(cachedContent) : DEFAULT_CONTENT;
+  });
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   useEffect(() => {
@@ -232,11 +203,12 @@ export const PublicContentProvider = ({ children }) => {
 
       try {
         const latestContent = await fetchPublicContent(controller.signal);
-        const mergedContent = mergeWithFallback(latestContent);
+        // A successful API response is authoritative, including empty sections.
+        const syncedContent = normalizeContent(latestContent);
 
         if (!controller.signal.aborted) {
-          setContent(mergedContent);
-          writeCache(mergedContent);
+          setContent(syncedContent);
+          writeCache(syncedContent);
         }
       } catch (error) {
         if (
