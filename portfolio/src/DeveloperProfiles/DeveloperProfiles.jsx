@@ -27,19 +27,19 @@ const hasManualGithubContributions =
   MANUAL_GITHUB_CONTRIBUTIONS >= 0;
 
 const languageColors = {
-  JavaScript: "#f7df1e",
-  Python: "#38bdf8",
-  CSS: "#a78bfa",
-  "Jupyter Notebook": "#f97316",
-  Java: "#ef4444",
-  HTML: "#22c55e",
-  Other: "#94a3b8",
+  JavaScript: "var(--primary-accent)",
+  Python: "var(--secondary-accent)",
+  CSS: "var(--text-secondary)",
+  "Jupyter Notebook": "var(--warning)",
+  Java: "var(--danger)",
+  HTML: "var(--success)",
+  Other: "var(--text-muted)",
 };
 
 const problemTypeColors = {
-  Easy: "#22c55e",
-  Medium: "#f59e0b",
-  Hard: "#ef4444",
+  Easy: "var(--success)",
+  Medium: "var(--warning)",
+  Hard: "var(--danger)",
 };
 
 const fallbackMetrics = {
@@ -470,6 +470,7 @@ const DeveloperProfiles = () => {
     () =>
       github.topLanguages.map((language) => ({
         ...language,
+        color: getLanguageColor(language.name),
         percent: formatPercent(language.count, languageTotal),
       })),
     [github.topLanguages, languageTotal],
@@ -498,7 +499,7 @@ const DeveloperProfiles = () => {
   return (
     <section id="developer-profiles" className="developer-profiles-section">
       <div className="developer-profiles-container">
-        <div className="developer-profiles-header">
+        <div className="section-header developer-profiles-header">
           <h2>
             CODING <span className="gradient-text">PROFILES</span>
           </h2>
@@ -519,6 +520,8 @@ const DeveloperProfiles = () => {
                 <img
                   src={github.avatarUrl}
                   alt={`${github.name} GitHub avatar`}
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div>
                   <span className="profile-kicker">

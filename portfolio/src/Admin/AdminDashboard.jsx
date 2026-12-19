@@ -25,12 +25,12 @@ const API = `${API_BASE_URL}/api`;
 
 // ─── Palette ──────────────────────────────────────────────────────────────────
 const CHART_COLORS = [
-  "#00f0ff",
-  "#a855f7",
-  "#10b981",
-  "#f59e0b",
-  "#ef4444",
-  "#3b82f6",
+  "var(--primary-accent)",
+  "var(--secondary-accent)",
+  "var(--success)",
+  "var(--warning)",
+  "var(--danger)",
+  "var(--text-muted)",
 ];
 
 // ─── Custom Recharts Tooltip ──────────────────────────────────────────────────
@@ -39,19 +39,19 @@ const CustomTooltip = ({ active, payload, label }) => {
   return (
     <div
       style={{
-        background: "rgba(10,12,20,0.95)",
-        border: "1px solid rgba(0,240,255,0.25)",
+        background: "var(--bg-secondary)",
+        border: "1px solid var(--border-strong)",
         borderRadius: 10,
         padding: "0.7rem 1rem",
         fontSize: "0.85rem",
-        color: "#e2e8f0",
+        color: "var(--text-primary)",
       }}
     >
       <p
         style={{
           margin: 0,
           fontWeight: 700,
-          color: "#00f0ff",
+          color: "var(--primary-accent)",
           marginBottom: 4,
         }}
       >
@@ -70,12 +70,12 @@ const CustomTooltip = ({ active, payload, label }) => {
 const StatCard = ({ icon, label, value, accent, sub }) => (
   <div
     style={{
-      background: "rgba(20,25,35,0.7)",
+      background: "var(--surface)",
       backdropFilter: "blur(12px)",
-      border: `1px solid ${accent}33`,
+      border: `1px solid color-mix(in srgb, ${accent} 20%, transparent)`,
       borderRadius: 16,
       padding: "1.5rem",
-      boxShadow: `0 0 20px ${accent}18`,
+      boxShadow: `0 0 20px color-mix(in srgb, ${accent} 9%, transparent)`,
       display: "flex",
       alignItems: "center",
       gap: "1.2rem",
@@ -86,7 +86,7 @@ const StatCard = ({ icon, label, value, accent, sub }) => (
         width: 52,
         height: 52,
         borderRadius: 12,
-        background: `${accent}18`,
+        background: `color-mix(in srgb, ${accent} 9%, transparent)`,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -100,7 +100,7 @@ const StatCard = ({ icon, label, value, accent, sub }) => (
       <div
         style={{
           fontSize: "0.8rem",
-          color: "#94a3b8",
+          color: "var(--text-secondary)",
           textTransform: "uppercase",
           letterSpacing: "0.08em",
           marginBottom: 4,
@@ -119,7 +119,7 @@ const StatCard = ({ icon, label, value, accent, sub }) => (
         {value}
       </div>
       {sub && (
-        <div style={{ fontSize: "0.78rem", color: "#64748b", marginTop: 4 }}>
+        <div style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: 4 }}>
           {sub}
         </div>
       )}
@@ -131,9 +131,9 @@ const StatCard = ({ icon, label, value, accent, sub }) => (
 const ChartCard = ({ title, children, style }) => (
   <div
     style={{
-      background: "rgba(20,25,35,0.6)",
+      background: "var(--surface)",
       backdropFilter: "blur(12px)",
-      border: "1px solid rgba(255,255,255,0.08)",
+      border: "1px solid var(--border)",
       borderRadius: 16,
       padding: "1.5rem",
       boxShadow: "0 8px 30px rgba(0,0,0,0.3)",
@@ -144,7 +144,7 @@ const ChartCard = ({ title, children, style }) => (
       style={{
         margin: "0 0 1.2rem",
         fontSize: "1rem",
-        color: "#94a3b8",
+        color: "var(--text-secondary)",
         textTransform: "uppercase",
         letterSpacing: "0.06em",
       }}
@@ -184,12 +184,12 @@ const maskIP = (ip) => {
 
 // Assign a stable colour accent per IP
 const ipColor = (ip) => {
-  if (!ip) return "#94a3b8";
+  if (!ip) return "var(--text-secondary)";
   let h = 0;
   for (let i = 0; i < ip.length; i++)
     h = (h * 31 + ip.charCodeAt(i)) & 0xffffffff;
   const hue = Math.abs(h) % 360;
-  return `hsl(${hue}, 70%, 60%)`;
+  return `hsl(${hue}, 35%, 70%)`;
 };
 
 // ─── Visitor Card ─────────────────────────────────────────────────────────────
@@ -215,12 +215,12 @@ const VisitorCard = ({ session }) => {
   return (
     <div
       style={{
-        border: `1px solid ${accent}33`,
+        border: `1px solid color-mix(in srgb, ${accent} 20%, transparent)`,
         borderRadius: 14,
         overflow: "hidden",
-        background: "rgba(15,18,28,0.7)",
+        background: "var(--surface)",
         backdropFilter: "blur(10px)",
-        boxShadow: `0 0 18px ${accent}15`,
+        boxShadow: `0 0 18px color-mix(in srgb, ${accent} 8%, transparent)`,
         transition: "box-shadow 0.3s",
       }}
     >
@@ -242,8 +242,8 @@ const VisitorCard = ({ session }) => {
             height: 42,
             borderRadius: "50%",
             flexShrink: 0,
-            background: `${accent}22`,
-            border: `2px solid ${accent}55`,
+            background: `color-mix(in srgb, ${accent} 13%, transparent)`,
+            border: `2px solid color-mix(in srgb, ${accent} 33%, transparent)`,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -273,13 +273,13 @@ const VisitorCard = ({ session }) => {
             >
               {maskIP(session.ip)}
             </span>
-            <span style={{ fontSize: "0.75rem", color: "#94a3b8" }}>
+            <span style={{ fontSize: "0.75rem", color: "var(--text-secondary)" }}>
               {BROWSER_ICON[meta.browser] || ""} {meta.browser || "?"}{" "}
               &nbsp;·&nbsp;
               {OS_ICON[meta.os] || ""} {meta.os || "?"}
             </span>
           </div>
-          <div style={{ fontSize: "0.78rem", color: "#64748b", marginTop: 3 }}>
+          <div style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: 3 }}>
             {session.events.length} event
             {session.events.length !== 1 ? "s" : ""} &nbsp;·&nbsp; First:{" "}
             {fmtTime(firstSeen)} &nbsp;·&nbsp; Last: {fmtTime(lastSeen)}
@@ -304,7 +304,7 @@ const VisitorCard = ({ session }) => {
                 padding: "2px 7px",
                 borderRadius: 6,
                 background: "rgba(255,255,255,0.06)",
-                color: "#94a3b8",
+                color: "var(--text-secondary)",
                 whiteSpace: "nowrap",
               }}
             >
@@ -312,7 +312,7 @@ const VisitorCard = ({ session }) => {
             </span>
           ))}
           {pageList.length > 3 && (
-            <span style={{ fontSize: "0.7rem", color: "#64748b" }}>
+            <span style={{ fontSize: "0.7rem", color: "var(--text-muted)" }}>
               +{pageList.length - 3}
             </span>
           )}
@@ -320,7 +320,7 @@ const VisitorCard = ({ session }) => {
 
         <span
           style={{
-            color: "#475569",
+            color: "var(--text-muted)",
             fontSize: "0.9rem",
             marginLeft: "0.5rem",
             flexShrink: 0,
@@ -334,7 +334,7 @@ const VisitorCard = ({ session }) => {
       {expanded && (
         <div
           style={{
-            borderTop: "1px solid rgba(255,255,255,0.06)",
+            borderTop: "1px solid var(--divider)",
             padding: "1rem 1.4rem",
           }}
         >
@@ -363,13 +363,13 @@ const VisitorCard = ({ session }) => {
                   background: "rgba(255,255,255,0.03)",
                   borderRadius: 8,
                   padding: "0.6rem 0.8rem",
-                  border: "1px solid rgba(255,255,255,0.06)",
+                  border: "1px solid var(--divider)",
                 }}
               >
                 <div
                   style={{
                     fontSize: "0.7rem",
-                    color: "#64748b",
+                    color: "var(--text-muted)",
                     marginBottom: 2,
                   }}
                 >
@@ -378,7 +378,7 @@ const VisitorCard = ({ session }) => {
                 <div
                   style={{
                     fontSize: "0.85rem",
-                    color: "#e2e8f0",
+                    color: "var(--text-primary)",
                     wordBreak: "break-all",
                   }}
                 >
@@ -393,7 +393,7 @@ const VisitorCard = ({ session }) => {
             <div
               style={{
                 fontSize: "0.75rem",
-                color: "#64748b",
+                color: "var(--text-muted)",
                 marginBottom: "0.5rem",
                 textTransform: "uppercase",
                 letterSpacing: "0.06em",
@@ -420,9 +420,9 @@ const VisitorCard = ({ session }) => {
                         fontSize: "0.78rem",
                         padding: "3px 10px",
                         borderRadius: 6,
-                        background: `${accent}18`,
+                        background: `color-mix(in srgb, ${accent} 9%, transparent)`,
                         color: accent,
-                        border: `1px solid ${accent}33`,
+                        border: `1px solid color-mix(in srgb, ${accent} 20%, transparent)`,
                       }}
                     >
                       {ev.path === "/" ? "Home" : ev.path.replace(/^\//, "")}
@@ -430,7 +430,7 @@ const VisitorCard = ({ session }) => {
                     {i < session.events.length - 1 && (
                       <span
                         key={`a${i}`}
-                        style={{ color: "#475569", fontSize: "0.75rem" }}
+                        style={{ color: "var(--text-muted)", fontSize: "0.75rem" }}
                       >
                         →
                       </span>
@@ -445,8 +445,8 @@ const VisitorCard = ({ session }) => {
             onClick={() => setShowRaw((x) => !x)}
             style={{
               background: "rgba(255,255,255,0.04)",
-              border: "1px solid rgba(255,255,255,0.08)",
-              color: "#64748b",
+              border: "1px solid var(--border)",
+              color: "var(--text-muted)",
               fontSize: "0.75rem",
               padding: "4px 10px",
               borderRadius: 6,
@@ -464,10 +464,10 @@ const VisitorCard = ({ session }) => {
                 borderRadius: 8,
                 padding: "0.8rem",
                 fontSize: "0.72rem",
-                color: "#94a3b8",
+                color: "var(--text-secondary)",
                 overflowX: "auto",
                 margin: 0,
-                border: "1px solid rgba(255,255,255,0.05)",
+                border: "1px solid var(--divider)",
               }}
             >
               {JSON.stringify(meta, null, 2)}
@@ -508,7 +508,7 @@ const VisitorsView = ({ items }) => {
 
   if (!sessions.length)
     return (
-      <div style={{ textAlign: "center", color: "#64748b", padding: "3rem" }}>
+      <div style={{ textAlign: "center", color: "var(--text-muted)", padding: "3rem" }}>
         <div style={{ fontSize: "2.5rem", marginBottom: "0.8rem" }}>👤</div>
         <p>No visitor data yet. Visit your portfolio to generate events.</p>
       </div>
@@ -524,7 +524,7 @@ const VisitorsView = ({ items }) => {
       }}
     >
       <p
-        style={{ fontSize: "0.85rem", color: "#64748b", margin: "0 0 0.5rem" }}
+        style={{ fontSize: "0.85rem", color: "var(--text-muted)", margin: "0 0 0.5rem" }}
       >
         {sessions.length} unique visitor{sessions.length !== 1 ? "s" : ""}{" "}
         tracked &nbsp;·&nbsp; IPs are partially masked for display
@@ -629,7 +629,7 @@ const AnalyticsDashboard = ({ items, loading }) => {
           display: "flex",
           alignItems: "center",
           gap: 12,
-          color: "#94a3b8",
+          color: "var(--text-secondary)",
           padding: "2rem",
         }}
       >
@@ -638,7 +638,7 @@ const AnalyticsDashboard = ({ items, loading }) => {
             width: 18,
             height: 18,
             borderRadius: "50%",
-            border: "2px solid #00f0ff",
+            border: "2px solid var(--primary-accent)",
             borderTopColor: "transparent",
             animation: "spin 0.8s linear infinite",
           }}
@@ -650,7 +650,7 @@ const AnalyticsDashboard = ({ items, loading }) => {
   if (!items.length)
     return (
       <div
-        style={{ textAlign: "center", color: "#64748b", padding: "4rem 2rem" }}
+        style={{ textAlign: "center", color: "var(--text-muted)", padding: "4rem 2rem" }}
       >
         <div style={{ fontSize: "3rem", marginBottom: "1rem" }}>📊</div>
         <p style={{ fontSize: "1.1rem" }}>No analytics events recorded yet.</p>
@@ -695,10 +695,10 @@ const AnalyticsDashboard = ({ items, loading }) => {
               fontSize: "0.9rem",
               fontWeight: 600,
               transition: "all 0.2s",
-              background: view === key ? "rgba(0,240,255,0.12)" : "transparent",
-              color: view === key ? "#00f0ff" : "#64748b",
+              background: view === key ? "var(--primary-glow)" : "transparent",
+              color: view === key ? "var(--primary-accent)" : "var(--text-muted)",
               boxShadow:
-                view === key ? "0 0 12px rgba(0,240,255,0.15)" : "none",
+                view === key ? "0 0 12px var(--primary-glow)" : "none",
             }}
           >
             {label}
@@ -722,21 +722,21 @@ const AnalyticsDashboard = ({ items, loading }) => {
               icon="👁️"
               label="Total Events"
               value={stats.total.toLocaleString()}
-              accent="#00f0ff"
+              accent="var(--primary-accent)"
               sub="All tracked interactions"
             />
             <StatCard
               icon="👤"
               label="Unique Visitors"
               value={stats.uniqueVisitors.toLocaleString()}
-              accent="#a855f7"
+              accent="var(--secondary-accent)"
               sub="By IP address"
             />
             <StatCard
               icon="📅"
               label="Today"
               value={stats.todayCount.toLocaleString()}
-              accent="#10b981"
+              accent="var(--success)"
               sub={new Date().toLocaleDateString("en-US", { weekday: "long" })}
             />
             <StatCard
@@ -749,7 +749,7 @@ const AnalyticsDashboard = ({ items, loading }) => {
                     : stats.topPage[0].replace(/^\//, "")
                   : "—"
               }
-              accent="#f59e0b"
+              accent="var(--warning)"
               sub={stats.topPage ? `${stats.topPage[1]} hits` : "No data"}
             />
           </div>
@@ -763,23 +763,23 @@ const AnalyticsDashboard = ({ items, loading }) => {
               >
                 <defs>
                   <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#00f0ff" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#00f0ff" stopOpacity={0} />
+                    <stop offset="5%" stopColor="var(--primary-accent)" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="var(--primary-accent)" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid
                   strokeDasharray="3 3"
-                  stroke="rgba(255,255,255,0.06)"
+                  stroke="var(--divider)"
                 />
                 <XAxis
                   dataKey="date"
-                  tick={{ fill: "#64748b", fontSize: 11 }}
+                  tick={{ fill: "var(--text-muted)", fontSize: 11 }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
                   allowDecimals={false}
-                  tick={{ fill: "#64748b", fontSize: 11 }}
+                  tick={{ fill: "var(--text-muted)", fontSize: 11 }}
                   axisLine={false}
                   tickLine={false}
                 />
@@ -787,10 +787,10 @@ const AnalyticsDashboard = ({ items, loading }) => {
                 <Area
                   type="monotone"
                   dataKey="visits"
-                  stroke="#00f0ff"
+                  stroke="var(--primary-accent)"
                   strokeWidth={2}
                   fill="url(#areaGrad)"
-                  dot={{ fill: "#00f0ff", r: 3 }}
+                  dot={{ fill: "var(--primary-accent)", r: 3 }}
                   activeDot={{ r: 5 }}
                 />
               </AreaChart>
@@ -814,12 +814,12 @@ const AnalyticsDashboard = ({ items, loading }) => {
                 >
                   <CartesianGrid
                     strokeDasharray="3 3"
-                    stroke="rgba(255,255,255,0.06)"
+                    stroke="var(--divider)"
                     horizontal={false}
                   />
                   <XAxis
                     type="number"
-                    tick={{ fill: "#64748b", fontSize: 11 }}
+                    tick={{ fill: "var(--text-muted)", fontSize: 11 }}
                     axisLine={false}
                     tickLine={false}
                     allowDecimals={false}
@@ -827,7 +827,7 @@ const AnalyticsDashboard = ({ items, loading }) => {
                   <YAxis
                     type="category"
                     dataKey="path"
-                    tick={{ fill: "#94a3b8", fontSize: 11 }}
+                    tick={{ fill: "var(--text-secondary)", fontSize: 11 }}
                     axisLine={false}
                     tickLine={false}
                     width={70}
@@ -860,7 +860,7 @@ const AnalyticsDashboard = ({ items, loading }) => {
                     label={({ name, percent }) =>
                       `${name} ${(percent * 100).toFixed(0)}%`
                     }
-                    labelLine={{ stroke: "rgba(255,255,255,0.2)" }}
+                    labelLine={{ stroke: "var(--border)" }}
                   >
                     {stats.pieData.map((_, i) => (
                       <Cell
@@ -905,7 +905,7 @@ const AnalyticsDashboard = ({ items, loading }) => {
                       padding: "0.75rem 1rem",
                       borderRadius: 10,
                       background: "rgba(255,255,255,0.03)",
-                      border: "1px solid rgba(255,255,255,0.05)",
+                      border: "1px solid var(--divider)",
                     }}
                   >
                     <span style={{ fontSize: "1.1rem", flexShrink: 0 }}>
@@ -919,9 +919,9 @@ const AnalyticsDashboard = ({ items, loading }) => {
                         fontSize: "0.72rem",
                         fontWeight: 700,
                         background: isView
-                          ? "rgba(0,240,255,0.12)"
-                          : "rgba(168,85,247,0.12)",
-                        color: isView ? "#00f0ff" : "#a855f7",
+                          ? "var(--primary-glow)"
+                          : "var(--secondary-glow)",
+                        color: isView ? "var(--primary-accent)" : "var(--secondary-accent)",
                         flexShrink: 0,
                         whiteSpace: "nowrap",
                       }}
@@ -931,7 +931,7 @@ const AnalyticsDashboard = ({ items, loading }) => {
                     <span
                       style={{
                         flex: 1,
-                        color: "#e2e8f0",
+                        color: "var(--text-primary)",
                         fontSize: "0.9rem",
                         overflow: "hidden",
                         textOverflow: "ellipsis",
@@ -954,7 +954,7 @@ const AnalyticsDashboard = ({ items, loading }) => {
                     )}
                     <span
                       style={{
-                        color: "#475569",
+                        color: "var(--text-muted)",
                         fontSize: "0.78rem",
                         flexShrink: 0,
                         whiteSpace: "nowrap",
@@ -1130,7 +1130,7 @@ const AdminDashboard = () => {
             style={{
               textAlign: "center",
               marginTop: "10px",
-              color: "#9ca3af",
+              color: "var(--text-secondary)",
               textDecoration: "none",
             }}
           >

@@ -10,7 +10,7 @@ const achievementsData = [
     title: "Dean’s List Award",
     description:
       "Recognized for outstanding academic performance at Bennett University.",
-    accent: "#38bdf8",
+    accent: "var(--primary-accent)",
     link: "https://drive.google.com/file/d/1xGZHoHcjoNY2TYSoA4w3wLLDp1-8Q-dS/view",
     linkLabel: "View Certificate",
   },
@@ -20,14 +20,14 @@ const achievementsData = [
     title: "Scholarship",
     description:
       "Awarded the Academic Excellence Scholarship at Bennett University.",
-    accent: "#a78bfa",
+    accent: "var(--secondary-accent)",
   },
   {
     id: 3,
     icon: "hack",
     title: "Hackathon",
     description: "Led development of KindBasket MVP at Hackaccino 3.0 (2025).",
-    accent: "#22c55e",
+    accent: "var(--primary-accent)",
     link: "https://github.com/Rishabh-1029/KindBasket",
     linkLabel: "View Project",
   },
@@ -45,7 +45,7 @@ const Achievements = () => {
     <section id="achievements" className="achievements-section">
       <div className="achievements-container">
         {/* Header */}
-        <div className="achievements-header">
+        <div className="section-header achievements-header">
           <h2>
             <span className="gradient-text">ACHIEVEMENTS</span>
           </h2>

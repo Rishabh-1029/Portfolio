@@ -9,7 +9,10 @@
     />
     <meta name="author" content="Rishabh Surana" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#030305" />
+    <meta name="theme-color" content="#0B0D14" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" />
     <link rel="canonical" href="https://rishabh-surana.netlify.app/" />
     <title>Rishabh Surana | Software Engineer · AI/ML</title>
 
@@ -116,15 +119,41 @@
             "mainEntity": {
               "@type": "ItemList",
               "itemListOrder": "https://schema.org/ItemListOrderAscending",
-              "numberOfItems": 8,
+              "numberOfItems": 6,
               "itemListElement": [
                 {
                   "@type": "ListItem",
                   "position": 1,
                   "item": {
                     "@type": ["SoftwareApplication", "SoftwareSourceCode"],
+                    "name": "EasyLearn",
+                    "description": "A LLM-based learning app with 3 learning modes: Quick, Guided, and Deep dive. It runs 3 on-device SLMs (1B–3B parameters) locally with WebGPU to generate explanation notes and can save lessons to Google Drive.",
+                    "url": "https://rishabh-surana.netlify.app/projects/easylearn",
+                    "codeRepository": "https://github.com/Rishabh-1029/EasyLearn",
+                    "sameAs": "https://easy-learn-ai.netlify.app/",
+                    "applicationCategory": "Education",
+                    "keywords": [
+                      "Python",
+                      "React",
+                      "WebLLM",
+                      "WebGPU",
+                      "FastAPI",
+                      "Google Drive API",
+                      "Llama 3.2",
+                      "Gemma 2"
+                    ],
+                    "creator": {
+                      "@id": "https://rishabh-surana.netlify.app/#person"
+                    }
+                  }
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "item": {
+                    "@type": ["SoftwareApplication", "SoftwareSourceCode"],
                     "name": "TrueDrive",
-                    "description": "AI-powered car recommendation system with expense forecasting and EMI analysis.",
+                    "description": "AI-powered car recommendation system with expense forecasting and EMI analysis, using content-based KNN recommendations to rank 50+ cars based on user preferences.",
                     "url": "https://rishabh-surana.netlify.app/projects/truedrive",
                     "codeRepository": "https://github.com/Rishabh-1029/CarAdvisor-AI",
                     "sameAs": "https://truedrive.netlify.app/",
@@ -144,7 +173,32 @@
                 },
                 {
                   "@type": "ListItem",
-                  "position": 2,
+                  "position": 3,
+                  "item": {
+                    "@type": ["SoftwareApplication", "SoftwareSourceCode"],
+                    "name": "VIDES",
+                    "description": "A deployed real-time traffic monitoring system using YOLOv8 and DeepSORT for vehicle detection and tracking, with bird's-eye view analysis, speed estimation, and 5 modular traffic event checks.",
+                    "url": "https://rishabh-surana.netlify.app/projects/vides",
+                    "codeRepository": "https://github.com/Rishabh-1029/VIDES",
+                    "sameAs": "https://vides.onrender.com/",
+                    "applicationCategory": "Computer vision and traffic monitoring",
+                    "keywords": [
+                      "Python 3.10+",
+                      "YOLOv8",
+                      "DeepSORT",
+                      "OpenCV",
+                      "NumPy",
+                      "Pandas",
+                      "Faster R-CNN"
+                    ],
+                    "creator": {
+                      "@id": "https://rishabh-surana.netlify.app/#person"
+                    }
+                  }
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 4,
                   "item": {
                     "@type": ["SoftwareApplication", "SoftwareSourceCode"],
                     "name": "RateEx",
@@ -168,7 +222,7 @@
                 },
                 {
                   "@type": "ListItem",
-                  "position": 3,
+                  "position": 5,
                   "item": {
                     "@type": ["SoftwareApplication", "SoftwareSourceCode"],
                     "name": "Portfolio CMS",
@@ -193,57 +247,6 @@
                 },
                 {
                   "@type": "ListItem",
-                  "position": 4,
-                  "item": {
-                    "@type": ["SoftwareApplication", "SoftwareSourceCode"],
-                    "name": "EasyLearn",
-                    "description": "A LLM-based learning app with Quick, Guided, and Deep dive modes. It runs SLMs locally with WebGPU to generate explanation notes and can save lessons to Google Drive.",
-                    "url": "https://rishabh-surana.netlify.app/projects/easylearn",
-                    "codeRepository": "https://github.com/Rishabh-1029/EasyLearn",
-                    "sameAs": "https://easy-learn-ai.netlify.app/",
-                    "applicationCategory": "Education",
-                    "keywords": [
-                      "Python",
-                      "React",
-                      "WebLLM",
-                      "WebGPU",
-                      "FastAPI",
-                      "Google Drive API",
-                      "Llama 3.2",
-                      "Gemma 2"
-                    ],
-                    "creator": {
-                      "@id": "https://rishabh-surana.netlify.app/#person"
-                    }
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 5,
-                  "item": {
-                    "@type": ["SoftwareApplication", "SoftwareSourceCode"],
-                    "name": "VIDES",
-                    "description": "A deployed real-time traffic monitoring system using YOLOv8 and DeepSORT for vehicle detection and tracking, with bird's-eye view analysis, speed estimation, and modular event detection.",
-                    "url": "https://rishabh-surana.netlify.app/projects/vides",
-                    "codeRepository": "https://github.com/Rishabh-1029/VIDES",
-                    "sameAs": "https://vides.onrender.com/",
-                    "applicationCategory": "Computer vision and traffic monitoring",
-                    "keywords": [
-                      "Python 3.10+",
-                      "YOLOv8",
-                      "DeepSORT",
-                      "OpenCV",
-                      "NumPy",
-                      "Pandas",
-                      "Faster R-CNN"
-                    ],
-                    "creator": {
-                      "@id": "https://rishabh-surana.netlify.app/#person"
-                    }
-                  }
-                },
-                {
-                  "@type": "ListItem",
                   "position": 6,
                   "item": {
                     "@type": ["SoftwareApplication", "SoftwareSourceCode"],
@@ -260,53 +263,6 @@
                       "EasyOCR",
                       "OpenCV",
                       "FastAPI"
-                    ],
-                    "creator": {
-                      "@id": "https://rishabh-surana.netlify.app/#person"
-                    }
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 7,
-                  "item": {
-                    "@type": ["SoftwareApplication", "SoftwareSourceCode"],
-                    "name": "BlogStory",
-                    "description": "FastAPI backend for authentication and blog management with token-based access.",
-                    "url": "https://rishabh-surana.netlify.app/projects/blogstory",
-                    "codeRepository": "https://github.com/Rishabh-1029/BlogStory",
-                    "sameAs": "https://blog-story.onrender.com/docs",
-                    "applicationCategory": "Web API",
-                    "keywords": [
-                      "Python",
-                      "FastAPI",
-                      "SQLAlchemy",
-                      "JWT",
-                      "Pydantic",
-                      "Uvicorn"
-                    ],
-                    "creator": {
-                      "@id": "https://rishabh-surana.netlify.app/#person"
-                    }
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 8,
-                  "item": {
-                    "@type": ["SoftwareApplication", "SoftwareSourceCode"],
-                    "name": "Vasitum Dashboard",
-                    "description": "React dashboard built to match a Figma design during internship training at Vasitum Tech.",
-                    "url": "https://rishabh-surana.netlify.app/projects/vasitum-dashboard",
-                    "codeRepository": "https://github.com/Rishabh-1029/Vasitum-dashboard",
-                    "sameAs": "https://vasitum-rishabh-dashboard.netlify.app/",
-                    "applicationCategory": "Web dashboard",
-                    "keywords": [
-                      "React",
-                      "JavaScript",
-                      "HTML",
-                      "CSS",
-                      "REST API"
                     ],
                     "creator": {
                       "@id": "https://rishabh-surana.netlify.app/#person"
@@ -373,7 +329,7 @@
             "member": { "@id": "https://rishabh-surana.netlify.app/#person" },
             "roleName": "Associate Software Engineer",
             "startDate": "2026-02",
-            "description": "Works on backend systems, AutoML, PII redaction and restoration, and conversational data processing."
+            "description": "Works on backend systems, AutoML supporting 6 ML problem types, 18 algorithms and 16 standard statistical analyses, PII redaction and restoration achieving 92% text redaction coverage and 83% mAP across 6 image PII classes, and conversational data processing."
           },
           {
             "@type": "Organization",
@@ -390,7 +346,7 @@
             "roleName": "AI Intern",
             "startDate": "2025-06",
             "endDate": "2025-08",
-            "description": "Contributed to traffic and toll plaza monitoring, vehicle detection, LiDAR-based image generation, and FastAPI services."
+            "description": "Contributed to traffic and toll plaza monitoring, vehicle detection models achieving 82%+ mAP and average IoU above 0.60, LiDAR-based image generation, and FastAPI services."
           },
           {
             "@type": "Organization",
@@ -407,7 +363,7 @@
             "roleName": "Web Development Intern",
             "startDate": "2024-06",
             "endDate": "2024-07",
-            "description": "Built React modules, improved UI components, and integrated REST APIs during an on-site internship."
+            "description": "Built 10+ live and 3+ upcoming React modules, improved UI components, and integrated REST APIs across 250+ development hours during an on-site internship."
           },
           {
             "@type": "Organization",
@@ -440,8 +396,19 @@
         <h2>Featured projects</h2>
         <ul>
           <li>
+            <a href="https://easy-learn-ai.netlify.app/">EasyLearn</a> · A
+            learning app with 3 modes (Quick, Guided, and Deep dive), local generation
+            with 3 on-device SLMs (1B–3B parameters), and optional Google Drive saves.
+            <a href="https://rishabh-surana.netlify.app/projects/easylearn"
+              >Case study</a
+            >
+            ·
+            <a href="https://github.com/Rishabh-1029/EasyLearn">Source code</a>
+          </li>
+          <li>
             <a href="https://truedrive.netlify.app/">TrueDrive</a> · AI-powered
-            car recommendations, expense forecasting, and EMI analysis.
+            car recommendations, expense forecasting, and EMI analysis, ranking 50+
+            cars with content-based KNN based on user preferences.
             <a href="https://rishabh-surana.netlify.app/projects/truedrive"
               >Case study</a
             >
@@ -449,6 +416,15 @@
             <a href="https://github.com/Rishabh-1029/CarAdvisor-AI"
               >Source code</a
             >
+          </li>
+          <li>
+            <a href="https://vides.onrender.com/">VIDES</a> · Real-time vehicle
+            detection, tracking, speed estimation, and 5 traffic event checks.
+            <a href="https://rishabh-surana.netlify.app/projects/vides"
+              >Case study</a
+            >
+            ·
+            <a href="https://github.com/Rishabh-1029/VIDES">Source code</a>
           </li>
           <li>
             <a href="https://github.com/Rishabh-1029/rate-limiter">RateEx</a> ·
@@ -469,46 +445,9 @@
             <a href="https://github.com/Rishabh-1029/Portfolio">Source code</a>
           </li>
           <li>
-            <a href="https://easy-learn-ai.netlify.app/">EasyLearn</a> · A
-            learning app with Quick, Guided, and Deep dive modes, local SLM
-            generation, and optional Google Drive saves.
-            <a href="https://rishabh-surana.netlify.app/projects/easylearn"
-              >Case study</a
-            >
-            ·
-            <a href="https://github.com/Rishabh-1029/EasyLearn">Source code</a>
-          </li>
-          <li>
-            <a href="https://vides.onrender.com/">VIDES</a> · Real-time vehicle
-            detection, tracking, speed estimation, and traffic-event monitoring.
-            <a href="https://rishabh-surana.netlify.app/projects/vides"
-              >Case study</a
-            >
-            ·
-            <a href="https://github.com/Rishabh-1029/VIDES">Source code</a>
-          </li>
-          <li>
             <a href="https://github.com/Rishabh-1029/ANPR">ANPR</a> · Automatic
             number plate recognition for traffic management.
             <a href="https://rishabh-surana.netlify.app/projects/anpr"
-              >Case study</a
-            >
-          </li>
-          <li>
-            <a href="https://github.com/Rishabh-1029/BlogStory">BlogStory</a> ·
-            FastAPI backend for secure authentication and blog management.
-            <a href="https://rishabh-surana.netlify.app/projects/blogstory"
-              >Case study</a
-            >
-          </li>
-          <li>
-            <a href="https://vasitum-rishabh-dashboard.netlify.app/">
-              Vasitum Dashboard
-            </a>
-            · React dashboard created during internship training at Vasitum
-            Tech.
-            <a
-              href="https://rishabh-surana.netlify.app/projects/vasitum-dashboard"
               >Case study</a
             >
           </li>
@@ -517,17 +456,20 @@
         <ul>
           <li>
             Associate Software Engineer at Nervesparks India Private Limited
-            (February 2026–present): backend systems, AutoML, PII redaction and
-            restoration, and conversational data processing.
+            (February 2026–present): backend systems, AutoML supporting 6 ML
+            problem types, 18 algorithms and 16 standard statistical analyses,
+            PII redaction and restoration achieving 92% text redaction coverage
+            and 83% mAP across 6 image PII classes, and conversational data processing.
           </li>
           <li>
             AI Intern at Comvision India Ltd. (June–August 2025): traffic and
-            toll plaza monitoring, vehicle detection, LiDAR-based image
-            generation, and FastAPI services.
+            toll plaza monitoring, vehicle detection models achieving 82%+ mAP
+            and average IoU above 0.60, LiDAR-based image generation, and FastAPI services.
           </li>
           <li>
             Web Development Intern at Vasitum Tech (Maven Workforce) (June–July
-            2024): React modules, UI improvements, and REST API integrations.
+            2024): 10+ live and 3+ upcoming React modules, UI improvements, and
+            REST API integrations across 250+ development hours.
           </li>
           <li>
             Freelance work with

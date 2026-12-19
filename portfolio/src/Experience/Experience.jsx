@@ -21,7 +21,7 @@ const Experience = () => {
     <section id="experience" className="experience-section">
       <div className="experience-container">
         {/* Header */}
-        <div className="experience-header">
+        <div className="section-header experience-header">
           <h2>
             PROFESSIONAL <span className="gradient-text">EXPERIENCE</span>
           </h2>
@@ -74,7 +74,7 @@ const Experience = () => {
                     }`}
                   >
                     {companyIcon ? (
-                      <img src={companyIcon} alt={`${exp.company} logo`} />
+                      <img src={companyIcon} alt={`${exp.company} logo`} loading="lazy" decoding="async" />
                     ) : (
                       <div
                         style={{

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import Navbar from "./Navbar/Navbar";
 import Hero from "./Hero/Hero";
 import Skills from "./Skills/Skills";
@@ -10,24 +11,45 @@ import Blogs from "./Blogs/Blogs";
 import Contact from "./Contact/Contact";
 import Footer from "./Footer/Footer";
 
-import ParticleBackground from "./ParticleBackground";
-
 function PortfolioLayout() {
+  const mainRef = useRef(null);
+
+  useEffect(() => {
+    if (
+      !("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        target.classList.add("section-entered");
+        observer.unobserve(target);
+      });
+    }, { threshold: 0.15 });
+
+    mainRef.current.querySelectorAll(".section-header:not(.projects-header):not(.blogs-header)")
+      .forEach((header) => observer.observe(header));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <>
-      <ParticleBackground />
+    <div className="portfolio-home">
       <Navbar />
-      <Hero />
-      <Skills />
-      <Experience />
-      <Projects />
-      <Education />
-      <Achievements />
-      <DeveloperProfiles />
-      <Blogs />
-      <Contact />
+      <main ref={mainRef}>
+        <Hero />
+        <Skills />
+        <Experience />
+        <Projects />
+        <DeveloperProfiles />
+        <Education />
+        <Blogs />
+        <Achievements />
+        <Contact />
+      </main>
       <Footer />
-    </>
+    </div>
   );
 }
 

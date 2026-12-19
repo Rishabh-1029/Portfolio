@@ -177,7 +177,8 @@ const TrueDriveCaseStudy = () => {
               <p>
                 Buyers can set a city, budget, fuel type, seating capacity,
                 transmission, and expected usage. TrueDrive filters by
-                requirements and ranks relevant cars by similarity.
+                requirements and uses content-based KNN recommendations to rank
+                50+ cars by similarity to the buyer’s preferences.
               </p>
             </article>
             <article className="case-study-feature-card">

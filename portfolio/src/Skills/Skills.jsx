@@ -78,7 +78,7 @@ const Skills = () => {
     <section id="skills" className="skills-section">
       <div className="skills-container">
         {/* Header */}
-        <div className="skills-header">
+        <div className="section-header skills-header">
           <h2>
             TECHNICAL <span className="gradient-text">SKILLS</span>
           </h2>

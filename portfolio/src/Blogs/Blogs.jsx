@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useId } from "react";
+import React, { useState, useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import ReactMarkdown from "react-markdown";
 import {
   FaArrowRight,
@@ -17,23 +17,28 @@ import "./Blogs.css";
 
 const MotionDiv = motion.div;
 
-const mermaidConfig = {
-  startOnLoad: false,
-  securityLevel: "strict",
-  theme: "base",
-  themeVariables: {
-    background: "#030305",
-    primaryColor: "#101018",
-    primaryTextColor: "#ffffff",
-    primaryBorderColor: "#00f0ff",
-    lineColor: "#8b5cf6",
-    secondaryColor: "#171724",
-    tertiaryColor: "#030305",
-    clusterBkg: "#101018",
-    clusterBorder: "#8b5cf6",
-    edgeLabelBackground: "#101018",
-    fontFamily: "Inter, sans-serif",
-  },
+const getMermaidConfig = () => {
+  const styles = getComputedStyle(document.documentElement);
+  const color = (token) => styles.getPropertyValue(token).trim();
+
+  return {
+    startOnLoad: false,
+    securityLevel: "strict",
+    theme: "base",
+    themeVariables: {
+      background: color("--bg-color"),
+      primaryColor: color("--surface"),
+      primaryTextColor: color("--text-primary"),
+      primaryBorderColor: color("--primary-accent"),
+      lineColor: color("--secondary-accent"),
+      secondaryColor: color("--bg-secondary"),
+      tertiaryColor: color("--bg-color"),
+      clusterBkg: color("--surface"),
+      clusterBorder: color("--secondary-accent"),
+      edgeLabelBackground: color("--surface"),
+      fontFamily: "Inter, sans-serif",
+    },
+  };
 };
 
 let mermaidRenderCount = 0;
@@ -47,7 +52,7 @@ const loadMermaid = () => {
   if (!mermaidLoadPromise) {
     mermaidLoadPromise = import("mermaid")
       .then(({ default: mermaid }) => {
-        mermaid.initialize(mermaidConfig);
+        mermaid.initialize(getMermaidConfig());
         return mermaid;
       })
       .catch((error) => {
@@ -210,6 +215,11 @@ const Blogs = () => {
   const [activeBlog, setActiveBlog] = useState(null);
   const [currentPage, setCurrentPage] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const reducedMotion = useReducedMotion();
+  const modalRef = useRef(null);
+  const openerRef = useRef(null);
 
   const formatDate = (isoString) => {
     if (!isoString) return "";
@@ -250,27 +260,48 @@ const Blogs = () => {
     (safeCurrentPage + 1) * itemsPerPage,
   );
 
-  // Auto-advance pages every 5s, pausing on hover or when modal is open
+  // Pause automatic pagination while a visitor is reading or interacting.
   useEffect(() => {
-    if (totalPages <= 1 || isHovered || activeBlog) return;
+    if (totalPages <= 1 || isHovered || isFocused || isPaused || activeBlog || reducedMotion) return;
     const interval = setInterval(() => {
       setCurrentPage((prev) => (prev + 1) % totalPages);
     }, 12000);
     return () => clearInterval(interval);
-  }, [totalPages, isHovered, activeBlog]);
+  }, [totalPages, isHovered, isFocused, isPaused, activeBlog, reducedMotion]);
 
   useEffect(() => {
-    const overflow = activeBlog ? "hidden" : "auto";
-    document.body.style.overflow = overflow;
-    document.documentElement.style.overflow = overflow;
+    if (!activeBlog) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    modalRef.current?.querySelector("button")?.focus();
 
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setActiveBlog(null);
+      if (event.key !== "Tab") return;
+      const focusable = modalRef.current?.querySelectorAll(
+        'button:not(:disabled), a[href], [tabindex="0"]',
+      );
+      if (!focusable?.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = "auto";
-      document.documentElement.style.overflow = "auto";
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+      openerRef.current?.focus();
     };
   }, [activeBlog]);
 
   const openModal = (blog) => {
+    openerRef.current = document.activeElement;
     setActiveBlog(blog);
   };
 
@@ -287,11 +318,16 @@ const Blogs = () => {
 
   return (
     <section id="blogs" className="blogs-section">
-      <div className="blogs-container">
+      <div className="blogs-container"
+        onFocusCapture={() => setIsFocused(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setIsFocused(false);
+        }}
+      >
         {/* Header */}
         <MotionDiv
-          className="blogs-header"
-          initial={{ opacity: 0, y: -20 }}
+          className="section-header blogs-header"
+          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
@@ -323,14 +359,14 @@ const Blogs = () => {
                 className="blog-card"
                 onClick={() => openModal(blog)}
                 onKeyDown={(event) => handleCardKeyDown(event, blog)}
-                initial={{ opacity: 0, y: 30 }}
+                initial={reducedMotion ? false : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
                 <div className="blog-banner">
                   {blog.image ? (
-                    <img src={blog.image} alt={blog.title} />
+                    <img src={blog.image} alt={blog.title} loading="lazy" decoding="async" />
                   ) : (
                     <div className="blog-banner-fallback">Dev Insight</div>
                   )}
@@ -379,6 +415,7 @@ const Blogs = () => {
                 width: "40px",
                 padding: "0.6rem 0",
               }}
+              aria-label="Previous page"
               disabled={safeCurrentPage === 0}
               onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 0))}
             >
@@ -399,6 +436,7 @@ const Blogs = () => {
                 width: "40px",
                 padding: "0.6rem 0",
               }}
+              aria-label="Next page"
               disabled={safeCurrentPage === lastPage}
               onClick={() =>
                 setCurrentPage((prev) => Math.min(prev + 1, lastPage))
@@ -406,6 +444,11 @@ const Blogs = () => {
             >
               <FaChevronRight />
             </button>
+            {!reducedMotion && (
+              <button className="read-more" type="button" onClick={() => setIsPaused((paused) => !paused)}>
+                {isPaused ? "Resume" : "Pause"}
+              </button>
+            )}
           </div>
         )}
       </div>
@@ -416,16 +459,20 @@ const Blogs = () => {
           {activeBlog && (
             <MotionDiv
               className="blog-modal-overlay"
-              initial={{ opacity: 0 }}
+              initial={reducedMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={closeModal}
             >
               <div
                 className="blog-modal-content"
+                ref={modalRef}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="blog-modal-title"
                 onClick={(e) => e.stopPropagation()}
               >
-                <button className="close-modal-btn" onClick={closeModal}>
+                <button className="close-modal-btn" aria-label="Close article" onClick={closeModal}>
                   ×
                 </button>
 
@@ -438,7 +485,7 @@ const Blogs = () => {
                 )}
 
                 <div className="modal-body">
-                  <h2>{activeBlog.title}</h2>
+                  <h2 id="blog-modal-title">{activeBlog.title}</h2>
                   <span className="modal-date">
                     Published on {formatDate(activeBlog.published_date)}
                   </span>

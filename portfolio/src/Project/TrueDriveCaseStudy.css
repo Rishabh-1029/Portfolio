@@ -1,11 +1,11 @@
 .truedrive-case-study {
   min-height: 100vh;
-  padding: 2rem 5% 4rem;
+  padding: 2rem var(--gutter) 4rem;
   color: var(--text-primary);
 }
 
 .case-study-shell {
-  max-width: 1180px;
+  max-width: 1280px;
   margin: 0 auto;
 }
 
@@ -19,7 +19,9 @@
 
 .case-study-nav {
   min-height: 54px;
-  margin-bottom: 4.5rem;
+  margin-bottom: clamp(3rem, 6vw, 6rem);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--divider);
 }
 
 .case-study-back-link,
@@ -43,7 +45,7 @@
 
 .case-study-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
   align-items: center;
   gap: clamp(2rem, 6vw, 5.5rem);
   padding: 0.5rem 0 4rem;
@@ -55,13 +57,13 @@
   text-transform: uppercase;
   letter-spacing: 0.14em;
   font-size: 0.76rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .case-study-hero h1 {
   max-width: 760px;
   margin: 1rem 0 1.25rem;
-  font-size: clamp(3rem, 7vw, 5.8rem);
+  font-size: clamp(3rem, 6.8vw, 6.5rem);
   line-height: 0.98;
   letter-spacing: -0.055em;
 }
@@ -88,7 +90,7 @@
   gap: 0.65rem;
   padding: 0.75rem 1.1rem;
   border: 1px solid var(--glass-border-highlight);
-  border-radius: 12px;
+  border-radius: var(--radius);
   text-decoration: none;
   font-weight: 600;
   transition:
@@ -98,23 +100,22 @@
 }
 
 .case-study-button:hover {
-  transform: translateY(-2px);
   border-color: var(--primary-accent);
 }
 
 .case-study-button-primary {
-  color: #031216;
+  color: var(--bg-color);
   background: var(--primary-accent);
   border-color: var(--primary-accent);
 }
 
 .case-study-button-primary:hover {
-  background: #6df6ff;
+  background: var(--accent-hover);
 }
 
 .case-study-button-secondary {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.035);
+  background: transparent;
 }
 
 .case-study-project-mark {
@@ -127,33 +128,24 @@
   gap: 1rem;
   overflow: hidden;
   border: 1px solid var(--glass-border-highlight);
-  border-radius: 26px;
-  background:
-    linear-gradient(145deg, rgba(7, 66, 133, 0.75), rgba(3, 3, 5, 0.84)),
-    var(--glass-bg);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+  border-radius: var(--radius);
+  background: var(--surface);
+
 }
 
-.case-study-mark-glow {
-  position: absolute;
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  background: rgba(0, 240, 255, 0.2);
-  filter: blur(70px);
-}
+.case-study-mark-glow { display: none; }
 
 .case-study-project-mark img {
   position: relative;
   width: min(64%, 220px);
   max-height: 175px;
   object-fit: contain;
-  border-radius: 24px;
+  border-radius: var(--radius);
 }
 
 .case-study-project-mark span {
   position: relative;
-  color: #dbeafe;
+  color: var(--text-primary);
   font-size: 0.84rem;
   letter-spacing: 0.04em;
   text-align: center;
@@ -163,25 +155,23 @@
   display: grid;
   grid-template-columns: 0.9fr 0.9fr 1.6fr;
   gap: 1rem;
-  padding: 1.4rem;
-  border: 1px solid var(--glass-border);
-  border-radius: 20px;
-  background: rgba(15, 15, 20, 0.55);
+  padding: 1.4rem 0;
+  border-block: 1px solid var(--divider);
 }
 
 .case-study-facts > div {
   min-width: 0;
-  padding: 0.5rem 0.8rem;
+  padding: 0.5rem 1rem;
 }
 
 .case-study-facts > div + div {
-  border-left: 1px solid var(--glass-border);
+  border-left: 1px solid var(--divider);
 }
 
 .case-study-fact-label {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 0.73rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -189,7 +179,7 @@
 .case-study-facts p {
   margin: 0.55rem 0 0.25rem;
   color: var(--text-primary);
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .case-study-facts small {
@@ -207,9 +197,9 @@
 .case-study-tech-list span {
   padding: 0.35rem 0.55rem;
   border: 1px solid var(--glass-border);
-  border-radius: 999px;
-  color: #dbeafe;
-  background: rgba(255, 255, 255, 0.035);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  background: var(--surface);
   font-size: 0.72rem;
 }
 
@@ -217,14 +207,14 @@
   display: grid;
   grid-template-columns: minmax(230px, 0.82fr) minmax(0, 1.18fr);
   gap: clamp(2rem, 7vw, 6rem);
-  padding: 5.5rem 0;
-  border-bottom: 1px solid var(--glass-border);
+  padding: clamp(4rem, 7vw, 7rem) 0;
+  border-bottom: 1px solid var(--divider);
 }
 
 .case-study-section-heading h2,
 .case-study-demo-heading h2 {
   margin-top: 0.9rem;
-  font-size: clamp(1.8rem, 3.4vw, 2.7rem);
+  font-size: clamp(2rem, 4vw, 3.5rem);
   line-height: 1.12;
 }
 
@@ -258,20 +248,19 @@
 
 .case-study-feature-card,
 .case-study-architecture-card {
-  border: 1px solid var(--glass-border);
-  border-radius: 18px;
-  background: rgba(15, 15, 20, 0.55);
+  border-top: 1px solid var(--border-strong);
+  background: transparent;
 }
 
 .case-study-feature-card {
-  min-height: 250px;
-  padding: 1.5rem;
+  min-height: 0;
+  padding: 1.5rem 0;
 }
 
 .case-study-feature-number {
   color: var(--primary-accent);
   font-size: 0.78rem;
-  font-weight: 750;
+  font-weight: 600;
   letter-spacing: 0.12em;
 }
 
@@ -308,13 +297,13 @@
 .case-study-architecture-card {
   height: 100%;
   min-height: 190px;
-  padding: 1.25rem;
+  padding: 1.25rem .5rem;
 }
 
 .case-study-architecture-card > span {
   color: var(--secondary-accent);
   font-size: 0.76rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.12em;
 }
 
@@ -332,7 +321,7 @@
   top: 50%;
   right: -0.75rem;
   color: var(--primary-accent);
-  filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.4));
+
   transform: translate(50%, -50%);
 }
 
@@ -348,8 +337,8 @@
   position: relative;
   left: 50%;
   width: min(94vw, 1500px);
-  padding: 5.5rem 0;
-  border-bottom: 1px solid var(--glass-border);
+  padding: clamp(4rem, 7vw, 7rem) 0;
+  border-bottom: 1px solid var(--divider);
   transform: translateX(-50%);
 }
 
@@ -379,9 +368,9 @@
   width: 100%;
   height: clamp(620px, 82vh, 920px);
   border: 1px solid var(--glass-border-highlight);
-  border-radius: 18px;
+  border-radius: var(--radius);
   background: #fff;
-  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.4);
+
 }
 
 .case-study-iframe-frame iframe {
@@ -398,7 +387,7 @@
 
 .case-study-footer {
   padding: 1.4rem 0 0;
-  border-top: 1px solid var(--glass-border);
+  border-top: 1px solid var(--divider);
 }
 
 .case-study-footer-cta {
@@ -407,7 +396,7 @@
   gap: 0.6rem;
   color: var(--primary-accent);
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .case-study-footer-cta:hover {
@@ -420,7 +409,7 @@
   gap: 0.6rem;
   width: fit-content;
   color: var(--primary-accent);
-  font-weight: 650;
+  font-weight: 500;
   text-decoration: none;
 }
 
@@ -434,20 +423,20 @@
   gap: 0.55rem;
   margin-top: 1.25rem;
   padding: 0.48rem 0.75rem;
-  border: 1px solid rgba(167, 139, 250, 0.28);
-  border-radius: 999px;
-  color: #ddd2ff;
-  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--secondary-accent);
+  background: var(--secondary-glow);
   font-size: 0.8rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .case-study-status-badge span {
   width: 0.48rem;
   height: 0.48rem;
   border-radius: 50%;
-  background: #a78bfa;
-  box-shadow: 0 0 10px rgba(167, 139, 250, 0.65);
+  background: var(--secondary-accent);
+
 }
 
 .portfolio-homepage-section {
@@ -457,11 +446,9 @@
   gap: 2rem;
   margin: 3rem 0 5rem;
   padding: clamp(1.5rem, 4vw, 3rem);
-  border: 1px solid rgba(0, 240, 255, 0.2);
-  border-radius: 22px;
-  background:
-    radial-gradient(circle at 85% 50%, rgba(0, 240, 255, 0.1), transparent 32%),
-    rgba(15, 15, 20, 0.68);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-secondary);
 }
 
 .portfolio-homepage-copy {
@@ -470,7 +457,7 @@
 
 .portfolio-homepage-copy h2 {
   margin-top: 0.8rem;
-  font-size: clamp(1.8rem, 3.4vw, 2.7rem);
+  font-size: clamp(2rem, 4vw, 3.5rem);
   line-height: 1.12;
 }
 
@@ -488,27 +475,21 @@
   gap: 0.65rem;
   min-height: 48px;
   padding: 0.8rem 1.1rem;
-  border-radius: 12px;
-  color: #031216;
+  border-radius: var(--radius);
+  color: var(--bg-color);
   background: var(--primary-accent);
-  font-weight: 700;
+  font-weight: 500;
   text-decoration: none;
   transition: transform 180ms ease, background-color 180ms ease;
 }
 
 .portfolio-homepage-link:hover {
-  transform: translateY(-2px);
-  background: #6df6ff;
+  background: var(--accent-hover);
 }
 
-.rateex-case-study .case-study-mark-glow {
-  background: rgba(56, 217, 195, 0.23);
-}
 
 .rateex-case-study .case-study-project-mark {
-  background:
-    linear-gradient(145deg, rgba(24, 58, 91, 0.86), rgba(3, 12, 23, 0.92)),
-    var(--glass-bg);
+  background: var(--bg-secondary);
 }
 
 .rateex-case-study .case-study-project-mark img {
@@ -518,14 +499,14 @@
 }
 
 .rateex-case-study .case-study-status-badge {
-  border-color: rgba(56, 217, 195, 0.3);
-  color: #aaf8e8;
-  background: rgba(56, 217, 195, 0.09);
+  border-color: var(--border-strong);
+  color: var(--text-secondary);
+  background: var(--accent-subtle);
 }
 
 .rateex-case-study .case-study-status-badge span {
-  background: #38d9c3;
-  box-shadow: 0 0 10px rgba(56, 217, 195, 0.65);
+  background: var(--primary-accent);
+
 }
 
 .rateex-case-study .rateex-tech-groups {
@@ -551,36 +532,23 @@
 }
 
 .rateex-case-study .rateex-progress-section {
-  border-color: rgba(56, 217, 195, 0.2);
-  background:
-    radial-gradient(circle at 85% 50%, rgba(56, 217, 195, 0.11), transparent 32%),
-    rgba(15, 15, 20, 0.68);
+  border-color: var(--border);
+  background: var(--bg-secondary);
 }
 
 .additional-case-study .case-study-project-mark {
-  background:
-    linear-gradient(145deg, rgba(36, 42, 88, 0.78), rgba(3, 3, 5, 0.9)),
-    var(--glass-bg);
+  background: var(--surface);
 }
 
 .additional-case-study .case-study-project-mark img {
   width: min(70%, 250px);
   max-height: 170px;
   object-fit: contain;
-  border-radius: 18px;
+  border-radius: var(--radius);
 }
 
-.blogstory-case-study .case-study-mark-glow {
-  background: rgba(167, 139, 250, 0.24);
-}
 
-.anpr-case-study .case-study-mark-glow {
-  background: rgba(251, 113, 133, 0.22);
-}
 
-.vasitum-case-study .case-study-mark-glow {
-  background: rgba(96, 165, 250, 0.25);
-}
 
 .additional-project-link-group {
   display: flex;
@@ -601,9 +569,7 @@
 }
 
 .portfolio-case-study .case-study-project-mark {
-  background:
-    linear-gradient(145deg, rgba(36, 42, 88, 0.84), rgba(3, 3, 5, 0.9)),
-    var(--glass-bg);
+  background: var(--surface);
 }
 
 .portfolio-case-study .case-study-project-mark img {
@@ -613,26 +579,22 @@
 }
 
 .vides-case-study .case-study-project-mark {
-  background:
-    linear-gradient(145deg, rgba(15, 66, 88, 0.8), rgba(3, 3, 5, 0.88)),
-    var(--glass-bg);
+  background: var(--logo-surface);
 }
+.vides-case-study .case-study-project-mark span { color: var(--bg-color); }
 
 .vides-case-study .case-study-project-mark img {
   width: min(88%, 360px);
   max-height: none;
   padding: 0.9rem;
-  border-radius: 16px;
+  border-radius: var(--radius);
   background: #fff;
 }
 
 .easylearn-case-study .case-study-project-mark {
-  background: #fff;
+  background: var(--logo-surface);
 }
 
-.easylearn-case-study .case-study-mark-glow {
-  display: none;
-}
 
 .easylearn-case-study .case-study-project-mark img {
   display: block;
@@ -644,7 +606,7 @@
 }
 
 .easylearn-case-study .case-study-project-mark span {
-  color: #31514b;
+  color: var(--bg-secondary);
 }
 
 .case-study-models-content {
@@ -660,16 +622,15 @@
 
 .case-study-model-card {
   min-width: 0;
-  padding: 1.15rem;
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  background: rgba(15, 15, 20, 0.55);
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--border-strong);
+  background: transparent;
 }
 
 .case-study-model-card > span {
   color: var(--primary-accent);
   font-size: 0.72rem;
-  font-weight: 750;
+  font-weight: 600;
   letter-spacing: 0.12em;
 }
 
@@ -707,7 +668,7 @@
   }
 
   .case-study-facts > div:nth-child(3) {
-    border-top: 1px solid var(--glass-border);
+    border-top: 1px solid var(--divider);
     border-left: 0;
     padding-top: 1rem;
   }
@@ -735,16 +696,14 @@
 
 @media (max-width: 640px) {
   .truedrive-case-study {
-    padding: 1rem 5% 2.5rem;
+    padding: 1rem var(--gutter) 2.5rem;
   }
 
   .case-study-nav {
     margin-bottom: 3rem;
+    font-size: .85rem;
   }
 
-  .case-study-nav-github span {
-    display: none;
-  }
 
   .case-study-hero {
     grid-template-columns: 1fr;
@@ -775,7 +734,7 @@
 
   .case-study-facts > div + div,
   .case-study-facts > div:nth-child(3) {
-    border-top: 1px solid var(--glass-border);
+    border-top: 1px solid var(--divider);
     border-left: 0;
   }
 
@@ -818,7 +777,7 @@
 
   .case-study-iframe-frame {
     height: max(500px, 78svh);
-    border-radius: 12px;
+    border-radius: var(--radius);
   }
 
   .case-study-footer {
@@ -838,3 +797,19 @@
     transform: none;
   }
 }
+
+.case-study-project-mark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--accent-subtle) 1px, transparent 1px), linear-gradient(90deg,var(--accent-subtle) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse,#000,transparent 75%);
+  pointer-events: none;
+}
+.truedrive-case-study:not(.rateex-case-study):not(.portfolio-case-study):not(.additional-case-study):not(.vides-case-study):not(.easylearn-case-study) .case-study-project-mark { background: var(--surface); }
+.case-study-feature-grid, .case-study-architecture-flow, .case-study-model-grid { gap: clamp(1rem, 2.5vw, 2.5rem); }
+.case-study-demo-section { width: min(100%, 1500px); left: auto; transform: none; }
+.case-study-hero h1, .case-study-section-heading h2 { overflow-wrap: anywhere; }
+.case-study-architecture-note, .case-study-iframe-note { color: var(--text-secondary); }
+.additional-project-link-group { min-width: 0; }
