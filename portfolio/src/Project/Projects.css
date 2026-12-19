@@ -30,27 +30,32 @@
   border: 1px solid var(--border);
   overflow: hidden;
 }
-.project-banner::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
-  background-size: 36px 36px;
-  mask-image: radial-gradient(ellipse at center, #000, transparent 80%);
-}
 .project-logo {
   position: relative;
   width: min(72%, 320px);
   max-height: 160px;
   object-fit: contain;
+  transform: perspective(900px)
+    translate3d(var(--preview-x, 0px), var(--preview-y, 0px), 0)
+    rotateX(var(--preview-tilt-y, 0deg)) rotateY(var(--preview-tilt-x, 0deg))
+    scale(var(--preview-scale, 1));
   transition: transform 550ms var(--ease);
 }
-.project-card:hover .project-logo, .project-card:focus-within .project-logo { transform: scale(1.055); }
+.project-card:hover .project-logo, .project-card:focus-within .project-logo {
+  --preview-scale: 1.055;
+}
+.project-banner:hover .project-logo { transition-duration: 260ms; }
 .project-banner.navy-gradient { background: var(--surface); }
-.project-banner.white-gradient, .project-card--easylearn .project-banner { background: var(--logo-surface); }
+.project-banner.white-gradient, .project-card--easylearn .project-banner {
+  background: var(--logo-surface);
+  --preview-line: color-mix(in srgb, var(--bg-color) 23%, transparent);
+}
 .project-banner.from-rose-600 { background: var(--surface); }
 .project-banner.from-purple-600 { background: var(--surface); }
-.project-banner.royal-blue { background: color-mix(in srgb, var(--logo-surface) 88%, var(--border)); }
+.project-banner.royal-blue {
+  background: color-mix(in srgb, var(--logo-surface) 88%, var(--border));
+  --preview-line: color-mix(in srgb, var(--bg-color) 23%, transparent);
+}
 .project-banner.rateex-gradient { background: var(--bg-secondary); }
 .project-banner.portfolio-gradient { background: var(--surface); }
 .project-card--vides .project-logo, .project-card--easylearn .project-logo {
@@ -67,7 +72,7 @@
   border-bottom: 1px solid var(--divider);
 }
 .project-period {
-  color: var(--primary-accent);
+  color: var(--text-secondary);
   font-size: .74rem;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -122,11 +127,29 @@
   text-underline-offset: 4px;
 }
 .project-links .project-case-study-link {
-  color: var(--primary-accent);
+  color: var(--text-primary);
   font-weight: 600;
 }
-.project-case-study-link svg { transition: transform var(--transition); }
+.project-case-study-link svg {
+  color: var(--text-secondary);
+  transition: transform var(--transition), color var(--transition);
+}
+.project-card:hover .project-case-study-link,
+.project-card:focus-within .project-case-study-link,
+.project-card:hover .project-case-study-link svg,
+.project-card:focus-within .project-case-study-link svg { color: var(--primary-accent); }
 .project-card:hover .project-case-study-link svg { transform: translateX(4px); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-card:hover .project-banner::before { transform: translate(4px, 4px); }
+  .project-card:hover .project-banner::after { transform: translate(-4px, -4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-logo,
+  .project-card:hover .project-logo,
+  .project-card:focus-within .project-logo,
+  .project-card:hover .project-case-study-link svg { transform: none; }
+}
 @media (max-width: 850px) {
   .projects-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

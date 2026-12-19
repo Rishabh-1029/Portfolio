@@ -1,7 +1,9 @@
 import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FaGithub, FaArrowRight } from "react-icons/fa";
 import { usePublicContent } from "../content/usePublicContent.js";
+import MetricText from "../content/MetricText.jsx";
 import "./Projects.css";
 
 // Original Image Assets
@@ -83,6 +85,44 @@ const Projects = () => {
   const { projects } = usePublicContent();
   const navigate = useNavigate();
   const reducedMotion = useReducedMotion();
+  const previewFrame = useRef(0);
+  const previewPointer = useRef(null);
+
+  useEffect(() => () => cancelAnimationFrame(previewFrame.current), []);
+
+  const movePreview = (event) => {
+    if (reducedMotion || event.pointerType !== "mouse") return;
+
+    previewPointer.current = {
+      banner: event.currentTarget,
+      x: event.clientX,
+      y: event.clientY,
+    };
+    if (previewFrame.current) return;
+
+    previewFrame.current = requestAnimationFrame(() => {
+      previewFrame.current = 0;
+      const { banner, x, y } = previewPointer.current;
+      if (!banner.isConnected) return;
+
+      const bounds = banner.getBoundingClientRect();
+      const offsetX = (x - bounds.left) / bounds.width - 0.5;
+      const offsetY = (y - bounds.top) / bounds.height - 0.5;
+      banner.style.setProperty("--preview-x", `${offsetX * 14}px`);
+      banner.style.setProperty("--preview-y", `${offsetY * 14}px`);
+      banner.style.setProperty("--preview-tilt-x", `${offsetX * 3}deg`);
+      banner.style.setProperty("--preview-tilt-y", `${offsetY * -3}deg`);
+    });
+  };
+
+  const resetPreview = (event) => {
+    cancelAnimationFrame(previewFrame.current);
+    previewFrame.current = 0;
+    previewPointer.current = null;
+    ["--preview-x", "--preview-y", "--preview-tilt-x", "--preview-tilt-y"].forEach(
+      (property) => event.currentTarget.style.removeProperty(property),
+    );
+  };
 
   return (
     <section id="projects" className="projects-section">
@@ -154,7 +194,12 @@ const Projects = () => {
                   transition={{ duration: 0.5, delay: (index % 2) * 0.08 }}
                 >
                   {/* Project preview */}
-                  <div className={`project-banner ${mappedAssets.gradient}`}>
+                  <div
+                    className={`project-banner ${mappedAssets.gradient}`}
+                    onPointerMove={movePreview}
+                    onPointerLeave={resetPreview}
+                    onPointerCancel={resetPreview}
+                  >
                     {projectLogo && (
                       <img
                         src={projectLogo}
@@ -170,7 +215,7 @@ const Projects = () => {
                   <div className="project-content">
                     <span className="project-period">{project.period}</span>
                     <h3>{project.title}</h3>
-                    <p>{project.description}</p>
+                    <p><MetricText text={project.description} /></p>
 
                     {/* Tech Stack */}
                     <div className="project-tech">

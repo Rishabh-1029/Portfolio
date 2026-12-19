@@ -14,7 +14,7 @@
   font-style: italic;
 }
 .tagline-ribbon-code-mark {
-  color: var(--primary-accent);
+  color: var(--text-muted);
   font-family: monospace;
   font-size: 1rem;
   font-style: normal;

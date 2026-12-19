@@ -53,7 +53,7 @@
 .leetcode-mark {
   display: grid;
   place-items: center;
-  color: var(--primary-accent);
+  color: var(--text-secondary);
   font-size: 1.9rem;
   background: var(--surface);
 }
@@ -61,7 +61,7 @@
   display: flex;
   align-items: center;
   gap: .4rem;
-  color: var(--primary-accent);
+  color: var(--text-secondary);
   font-size: .76rem;
   font-weight: 500;
   margin-bottom: .45rem;
@@ -106,7 +106,7 @@
 .developer-metric.highlight-metric { grid-column: 1 / -1; }
 .developer-metric-icon {
   display: inline-flex;
-  color: var(--primary-accent);
+  color: var(--text-secondary);
   font-size: 1rem;
 }
 .developer-metric strong, .leetcode-total strong {

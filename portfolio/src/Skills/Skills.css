@@ -19,8 +19,12 @@
   width: 38px;
   height: 38px;
   flex-shrink: 0;
-  color: var(--primary-accent);
+  color: var(--text-secondary);
   border: 1px solid var(--border);
+}
+.skills-card[data-category="AI & ML"] .skills-icon {
+  color: var(--primary-accent);
+  border-color: color-mix(in srgb, var(--border) 65%, var(--primary-accent));
 }
 .skills-card-header h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); }
 .skills-list {
@@ -41,9 +45,10 @@
 }
 .skill-icon {
   display: inline-flex;
-  color: var(--primary-accent);
+  color: var(--text-secondary);
   font-size: 1.05rem;
 }
+.skill-pill:hover .skill-icon { color: var(--primary-accent); }
 .skill-pill:hover {
   color: var(--text-primary);
   border-color: color-mix(in srgb, var(--border) 60%, var(--primary-accent));

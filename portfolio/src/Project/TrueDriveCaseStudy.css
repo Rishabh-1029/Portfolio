@@ -53,7 +53,7 @@
 
 .case-study-eyebrow,
 .case-study-section-index {
-  color: var(--primary-accent);
+  color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.14em;
   font-size: 0.76rem;
@@ -579,6 +579,7 @@
 }
 
 .vides-case-study .case-study-project-mark {
+  --preview-line: color-mix(in srgb, var(--bg-color) 23%, transparent);
   background: var(--logo-surface);
 }
 .vides-case-study .case-study-project-mark span { color: var(--bg-color); }
@@ -592,6 +593,7 @@
 }
 
 .easylearn-case-study .case-study-project-mark {
+  --preview-line: color-mix(in srgb, var(--bg-color) 23%, transparent);
   background: var(--logo-surface);
 }
 
@@ -798,15 +800,6 @@
   }
 }
 
-.case-study-project-mark::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(var(--accent-subtle) 1px, transparent 1px), linear-gradient(90deg,var(--accent-subtle) 1px, transparent 1px);
-  background-size: 36px 36px;
-  mask-image: radial-gradient(ellipse,#000,transparent 75%);
-  pointer-events: none;
-}
 .truedrive-case-study:not(.rateex-case-study):not(.portfolio-case-study):not(.additional-case-study):not(.vides-case-study):not(.easylearn-case-study) .case-study-project-mark { background: var(--surface); }
 .case-study-feature-grid, .case-study-architecture-flow, .case-study-model-grid { gap: clamp(1rem, 2.5vw, 2.5rem); }
 .case-study-demo-section { width: min(100%, 1500px); left: auto; transform: none; }

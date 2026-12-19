@@ -5,6 +5,7 @@ import Nervesparks from "../assets/Nervesparks.png";
 import NextedgeLogo from "../assets/nextedge-logo.webp";
 import { FaBuilding } from "react-icons/fa";
 import { usePublicContent } from "../content/usePublicContent.js";
+import MetricText from "../content/MetricText.jsx";
 
 const NEXTEDGE_WEBSITE = "https://nextedgetalents.com/";
 
@@ -106,10 +107,10 @@ const Experience = () => {
                       {displayedPoints.map((point, i) => (
                         <li key={`${exp.id ?? index}-${i}`}>
                           {typeof point === "string" ? (
-                            point
+                            <MetricText text={point} />
                           ) : point?.link ? (
                             <>
-                              {point.text}: {" "}
+                              <MetricText text={point.text ?? ""} />: {" "}
                               <a
                                 href={point.link}
                                 target="_blank"
@@ -120,7 +121,7 @@ const Experience = () => {
                               </a>
                             </>
                           ) : (
-                            point?.text ?? ""
+                            <MetricText text={point?.text ?? ""} />
                           )}
                         </li>
                       ))}

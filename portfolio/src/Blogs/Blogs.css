@@ -59,7 +59,7 @@
   padding: .3rem .45rem;
   font-size: .7rem;
 }
-.blog-date svg, .blog-read-time svg { color: var(--primary-accent); }
+.blog-date svg, .blog-read-time svg { color: var(--text-secondary); }
 .blog-content {
   flex: 1;
   display: flex;
@@ -81,7 +81,7 @@
   align-items: center;
   gap: .6rem;
   background: transparent;
-  color: var(--primary-accent);
+  color: var(--text-primary);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   padding: .55rem .8rem;
@@ -99,6 +99,7 @@
   margin-top: auto;
 }
 .blog-card:hover .read-more {
+  color: var(--primary-accent);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
