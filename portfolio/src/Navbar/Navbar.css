@@ -8,6 +8,17 @@
   transition: border-color var(--transition), background var(--transition);
 }
 
+.navbar::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--primary-accent);
+  transform: scaleX(var(--page-progress, 0));
+  transform-origin: left center;
+  pointer-events: none;
+}
+
 .navbar--scrolled, .navbar--open {
   border-color: var(--divider);
   background: color-mix(in srgb, var(--bg-color) 96%, transparent);
@@ -66,9 +77,9 @@
   transform-origin: left;
   transition: transform var(--transition);
 }
-.nav-links a:hover, .nav-links a[aria-current], .nav-home:hover { color: var(--primary-accent); }
+.nav-links a:hover, .nav-links a[aria-current], .nav-home:hover { color: var(--text-primary); }
 .nav-links a:hover::after, .nav-links a[aria-current]::after { transform: scaleX(1); }
-.nav-links li:last-child a { color: var(--primary-accent); }
+.nav-links li:last-child a { color: var(--text-primary); }
 .nav-hamburger { display: none; }
 
 @media (max-width: 1000px) {

@@ -16,7 +16,7 @@ const Hero = () => {
         {/* Text CONTENT */}
         <MotionDiv
           className="hero-text"
-          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+          initial={reducedMotion ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >

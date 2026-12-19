@@ -34,10 +34,10 @@
   overflow-wrap: anywhere;
 }
 .contact-link svg {
-  color: var(--primary-accent);
+  color: var(--text-secondary);
   flex-shrink: 0;
 }
-.contact-link:hover { color: var(--primary-accent); }
+.contact-link:hover, .contact-link:hover svg { color: var(--primary-accent); }
 .divider, .contact-separator { display: none; }
 .contact-form {
   grid-area: form;

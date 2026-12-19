@@ -19,6 +19,7 @@ const Navbar = () => {
   const [activeSection, setActiveSection] = useState("home");
   const [scrolled, setScrolled] = useState(false);
   const menuButton = useRef(null);
+  const navRef = useRef(null);
 
   useEffect(() => {
     let frame = 0;
@@ -30,6 +31,9 @@ const Navbar = () => {
         document.getElementById(id)?.getBoundingClientRect().top <= activationLine
       );
       setActiveSection(current?.[0] || "home");
+      const scrollRange = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.max(0, Math.min(1, window.scrollY / scrollRange));
+      navRef.current?.style.setProperty("--page-progress", String(progress));
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -37,9 +41,14 @@ const Navbar = () => {
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    const sizeObserver = "ResizeObserver" in window
+      ? new ResizeObserver(onScroll)
+      : null;
+    sizeObserver?.observe(document.body);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      sizeObserver?.disconnect();
       cancelAnimationFrame(frame);
     };
   }, []);
@@ -57,7 +66,7 @@ const Navbar = () => {
   }, [menuOpen]);
 
   return (
-    <nav className={`navbar${scrolled ? " navbar--scrolled" : ""}${menuOpen ? " navbar--open" : ""}`} aria-label="Main navigation">
+    <nav ref={navRef} className={`navbar${scrolled ? " navbar--scrolled" : ""}${menuOpen ? " navbar--open" : ""}`} aria-label="Main navigation">
       <div className="nav-container">
         <a href="#home" className="nav-home" aria-current={activeSection === "home" ? "location" : undefined} onClick={() => setMenuOpen(false)}>
           <span aria-hidden="true" className="nav-mark">{"</>"}</span>

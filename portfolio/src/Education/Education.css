@@ -38,7 +38,7 @@
 .education-score strong {
   font-family: var(--font-heading);
   font-weight: 400;
-  color: var(--primary-accent);
+  color: var(--text-primary);
   font-size: clamp(2rem, 3vw, 3rem);
   letter-spacing: -.06em;
 }

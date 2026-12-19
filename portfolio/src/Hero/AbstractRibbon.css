@@ -24,7 +24,7 @@
   transform: rotate(48deg) scaleX(.68);
 }
 .abstract-fallback::after {
-  border-color: var(--secondary-accent);
+  border-color: var(--text-secondary);
   transform: rotate(-48deg) scaleX(.68);
 }
 .hero-image:has(.abstract-canvas--ready) .abstract-fallback { visibility: hidden; }

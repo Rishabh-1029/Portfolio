@@ -217,9 +217,13 @@ const Blogs = () => {
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
+  const [isImageOpen, setIsImageOpen] = useState(false);
   const reducedMotion = useReducedMotion();
   const modalRef = useRef(null);
   const openerRef = useRef(null);
+  const imageViewerRef = useRef(null);
+  const imageButtonRef = useRef(null);
+  const imageOpenRef = useRef(false);
 
   const formatDate = (isoString) => {
     if (!isoString) return "";
@@ -276,11 +280,20 @@ const Blogs = () => {
     modalRef.current?.querySelector("button")?.focus();
 
     const onKeyDown = (event) => {
-      if (event.key === "Escape") setActiveBlog(null);
+      if (event.key === "Escape") {
+        if (imageOpenRef.current) {
+          imageOpenRef.current = false;
+          setIsImageOpen(false);
+          requestAnimationFrame(() => imageButtonRef.current?.focus());
+        } else {
+          setActiveBlog(null);
+        }
+        return;
+      }
       if (event.key !== "Tab") return;
-      const focusable = modalRef.current?.querySelectorAll(
-        'button:not(:disabled), a[href], [tabindex="0"]',
-      );
+      const focusable = imageOpenRef.current
+        ? imageViewerRef.current?.querySelectorAll('button:not(:disabled), a[href]')
+        : modalRef.current?.querySelectorAll('button:not(:disabled), a[href], [tabindex="0"]');
       if (!focusable?.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
@@ -306,7 +319,21 @@ const Blogs = () => {
   };
 
   const closeModal = () => {
+    imageOpenRef.current = false;
+    setIsImageOpen(false);
     setActiveBlog(null);
+  };
+
+  const openImage = () => {
+    imageOpenRef.current = true;
+    setIsImageOpen(true);
+    requestAnimationFrame(() => imageViewerRef.current?.querySelector("button")?.focus());
+  };
+
+  const closeImage = () => {
+    imageOpenRef.current = false;
+    setIsImageOpen(false);
+    requestAnimationFrame(() => imageButtonRef.current?.focus());
   };
 
   const handleCardKeyDown = (event, blog) => {
@@ -455,6 +482,7 @@ const Blogs = () => {
 
       {/* Modal Overlay */}
       {createPortal(
+        <>
         <AnimatePresence>
           {activeBlog && (
             <MotionDiv
@@ -467,28 +495,54 @@ const Blogs = () => {
               <div
                 className="blog-modal-content"
                 ref={modalRef}
+                aria-hidden={isImageOpen}
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="blog-modal-title"
                 onClick={(e) => e.stopPropagation()}
               >
-                <button className="close-modal-btn" aria-label="Close article" onClick={closeModal}>
-                  ×
-                </button>
+                <div className="blog-reader-topbar">
+                  <span className="blog-reader-label">DEV INSIGHTS <span>/</span> ARTICLE</span>
+                  <button className="close-modal-btn" aria-label="Close article" onClick={closeModal}>
+                    ×
+                  </button>
+                </div>
 
-                {activeBlog.image && (
-                  <img
-                    className="modal-header-img"
-                    src={activeBlog.image}
-                    alt={activeBlog.title}
-                  />
+                {activeBlog.image ? (
+                  <figure className="blog-reader-cover">
+                    <img
+                      className="modal-header-img"
+                      src={activeBlog.image}
+                      alt={activeBlog.title}
+                    />
+                    <button
+                      ref={imageButtonRef}
+                      type="button"
+                      className="blog-image-open"
+                      onClick={openImage}
+                      aria-label={`View full image for ${activeBlog.title}`}
+                    >
+                      View full image <span aria-hidden="true">⤢</span>
+                    </button>
+                  </figure>
+                ) : (
+                  <div className="blog-reader-cover blog-reader-cover--empty" aria-hidden="true">
+                    <span>FIELD NOTES <i>—</i> DEV INSIGHTS</span>
+                    <div className="blog-reader-contours">
+                      <span /><span /><span /><span /><span />
+                    </div>
+                  </div>
                 )}
 
                 <div className="modal-body">
-                  <h2 id="blog-modal-title">{activeBlog.title}</h2>
-                  <span className="modal-date">
-                    Published on {formatDate(activeBlog.published_date)}
-                  </span>
+                  <div className="blog-reader-heading">
+                    <h2 id="blog-modal-title">{activeBlog.title}</h2>
+                    <div className="blog-reader-meta">
+                      <span>{formatDate(activeBlog.published_date)}</span>
+                      <span className="blog-reader-meta-divider" aria-hidden="true" />
+                      <span>{getReadingTime(activeBlog.content_md)} min read</span>
+                    </div>
+                  </div>
 
                   <div className="markdown-wrapper">
                     <ReactMarkdown components={markdownComponents}>
@@ -499,7 +553,33 @@ const Blogs = () => {
               </div>
             </MotionDiv>
           )}
-        </AnimatePresence>,
+        </AnimatePresence>
+        <AnimatePresence>
+          {activeBlog?.image && isImageOpen && (
+            <MotionDiv
+              ref={imageViewerRef}
+              className="blog-image-viewer"
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Full-size image: ${activeBlog.title}`}
+              initial={reducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={(event) => {
+                if (event.target === event.currentTarget) closeImage();
+              }}
+            >
+              <div className="blog-image-viewer-bar">
+                <span>IMAGE <i>/</i> FULL VIEW</span>
+                <button type="button" className="close-modal-btn" aria-label="Close image" onClick={closeImage}>
+                  ×
+                </button>
+              </div>
+              <img src={activeBlog.image} alt={activeBlog.title} />
+            </MotionDiv>
+          )}
+        </AnimatePresence>
+        </>,
         document.body,
       )}
     </section>

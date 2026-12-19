@@ -20,18 +20,51 @@ function PortfolioLayout() {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) return;
 
+    const main = mainRef.current;
+    const headerSelector = ".section-header:not(.projects-header):not(.blogs-header)";
+    const contentSelector = [
+      ".skills-card",
+      ".experience-card",
+      ".developer-profile-card",
+      ".education-card",
+      ".achievement-card",
+      ".contact-top",
+      ".contact-form",
+    ].join(", ");
+    const revealSelector = `${headerSelector}, ${contentSelector}`;
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(({ target, isIntersecting }) => {
         if (!isIntersecting) return;
-        target.classList.add("section-entered");
+        target.classList.add(
+          target.matches(headerSelector) ? "section-entered" : "content-entered",
+        );
         observer.unobserve(target);
       });
     }, { threshold: 0.15 });
 
-    mainRef.current.querySelectorAll(".section-header:not(.projects-header):not(.blogs-header)")
-      .forEach((header) => observer.observe(header));
+    const observeContent = () => {
+      main.querySelectorAll(revealSelector).forEach((element) => {
+        if (!element.classList.contains("section-entered") && !element.classList.contains("content-entered")) {
+          observer.observe(element);
+        }
+      });
+    };
 
-    return () => observer.disconnect();
+    observeContent();
+
+    // CMS refreshes can introduce new rows after the initial render.
+    const changes = "MutationObserver" in window
+      ? new MutationObserver((records) => {
+          if (records.some((record) => record.addedNodes.length > 0)) observeContent();
+        })
+      : null;
+    changes?.observe(main, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      changes?.disconnect();
+    };
   }, []);
 
   return (

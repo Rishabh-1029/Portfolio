@@ -94,7 +94,7 @@ const Skills = () => {
           skillsData.map((categoryObj, idx) => {
             const skillItems = categoryObj.items ? categoryObj.items.split(",") : [];
             return (
-              <div key={idx} className="skills-card hover-lift">
+              <div key={idx} className="skills-card hover-lift" data-category={categoryObj.category}>
                 <div className="skills-card-header">
                   <div className="skills-icon">{getCategoryIcon(categoryObj.category)}</div>
                   <h3>{categoryObj.category}</h3>

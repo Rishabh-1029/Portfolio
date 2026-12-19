@@ -41,6 +41,7 @@
 .hero-title .gradient-text {
   display: block;
   color: var(--text-primary);
+  animation: editorial-type-reveal 850ms var(--ease) 100ms both;
 }
 .hero-credentials {
   display: flex;
@@ -112,16 +113,17 @@
   place-items: center;
   aspect-ratio: 1 / 1.08;
   min-width: 0;
-  background: radial-gradient(ellipse at 50% 50%, var(--accent-subtle), transparent 66%);
+  background: radial-gradient(ellipse at 50% 50%, var(--surface), transparent 69%);
 }
 .hero-image::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(var(--divider) 1px, transparent 1px), linear-gradient(90deg, var(--divider) 1px, transparent 1px);
-  background-size: 42px 42px;
-  mask-image: radial-gradient(ellipse, #000 0, transparent 70%);
-  opacity: .38;
+  background-image:
+    linear-gradient(to right, transparent calc(50% - .5px), var(--divider) calc(50% - .5px), var(--divider) calc(50% + .5px), transparent calc(50% + .5px)),
+    linear-gradient(to bottom, transparent calc(50% - .5px), var(--divider) calc(50% - .5px), var(--divider) calc(50% + .5px), transparent calc(50% + .5px));
+  mask-image: radial-gradient(ellipse, #000 0, transparent 74%);
+  opacity: .6;
   z-index: -2;
 }
 .profile-frame {
@@ -176,4 +178,13 @@
 }
 @media (max-width: 340px) {
   .hero-buttons .btn { width: 100%; }
+}
+
+.hero-buttons .btn svg { transition: transform 400ms var(--ease); }
+.hero-buttons .primary:hover svg { transform: translateY(3px); }
+.hero-buttons .secondary:hover svg { transform: translateX(3px); }
+.profile-frame img { filter: saturate(.88); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .gradient-text { animation: none; }
+  .hero-buttons .btn:hover svg { transform: none; }
 }
