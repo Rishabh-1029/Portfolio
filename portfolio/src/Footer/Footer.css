@@ -1,90 +1,53 @@
 .footer {
-  padding: 2rem 5%;
-  background: rgba(10, 15, 25, 0.6);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border-top: 1px solid var(--glass-border);
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  z-index: 10;
-}
-
-.footer::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 50%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--primary-accent), transparent);
-  opacity: 0.5;
-}
-
-.footer p {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-  letter-spacing: 0.5px;
+  max-width: calc(var(--content-width) + 2 * var(--gutter));
+  margin-inline: auto;
   display: flex;
-  justify-content: center;
   align-items: center;
-  gap: 0.8rem;
+  gap: 1.5rem;
+  justify-content: space-between;
+  padding: 2.5rem var(--gutter);
+  border-top: 1px solid var(--divider);
+  color: var(--text-secondary);
+}
+.footer p {
+  display: flex;
+  align-items: baseline;
   flex-wrap: wrap;
+  font-size: .83rem;
+  gap: .3rem;
 }
-
 .footer-quote {
-  color: var(--secondary-accent);
-  font-weight: 500;
+  color: var(--text-primary);
+  font-family: var(--font-editorial);
+  font-size: 1.6rem;
   font-style: italic;
+  margin-right: .8rem;
 }
-
 .footer-divider {
-  opacity: 0.3;
-  color: var(--text-muted);
+  color: var(--border-strong);
+  margin-inline: .4rem;
 }
-
 .footer strong {
   color: var(--text-primary);
-  font-weight: 600;
+  font-weight: 500;
 }
-
 .admin-gateway {
-  position: absolute;
-  right: 20px;
-  bottom: 50%;
-  transform: translateY(50%);
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(255, 255, 255, 0.15);
-  background: transparent;
-  border: 1px solid transparent;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
   text-decoration: none;
-  font-size: 1.1rem;
-  transition: all 0.3s ease;
-  cursor: pointer;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  transition: color var(--transition), border-color var(--transition);
 }
-
 .admin-gateway:hover {
   color: var(--primary-accent);
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 0 10px var(--primary-glow);
+  border-color: var(--primary-accent);
 }
-
-@media (max-width: 768px) {
-  .footer {
-    padding: 1.5rem 5% 2.5rem;
-  }
-  .admin-gateway {
-    bottom: 8px;
-    right: 50%;
-    transform: translateX(50%);
-  }
+@media (max-width: 720px) {
+  .footer-quote { flex-basis: 100%; }
+  .footer-divider { display: none; }
+  .footer { align-items: flex-end; }
 }

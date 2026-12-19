@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import { FaGithub, FaArrowRight } from "react-icons/fa";
 import { usePublicContent } from "../content/usePublicContent.js";
@@ -19,52 +19,46 @@ const assetMap = {
   TrueDrive: {
     logo: TrurDrive,
     gradient: "navy-gradient",
-    glow: "rgba(56, 189, 248, 0.24)",
   },
   EasyLearn: {
     logo: EasyLearn,
     gradient: "blue-gradient",
-    glow: "rgba(99, 102, 241, 0.28)",
   },
   VIDES: {
     logo: VIDESLOGO,
     gradient: "white-gradient",
-    glow: "rgba(56, 217, 195, 0.22)",
   },
   ANPR: {
     logo: ANPRLOGO,
     gradient: "from-rose-600",
-    glow: "rgba(56, 126, 255, 0.24)",
   },
   BlogStory: {
     logo: BlogstoryLogo,
     gradient: "from-purple-600",
-    glow: "rgba(167, 139, 250, 0.24)",
   },
   Vasitum: {
     logo: VasitumLogo,
     gradient: "royal-blue",
-    glow: "rgba(96, 165, 250, 0.25)",
   },
   "Vasitum-Dashboard": {
     logo: VasitumLogo,
     gradient: "royal-blue",
-    glow: "rgba(96, 165, 250, 0.25)",
   },
   Portfolio: {
     logo: PortfolioLogo,
     gradient: "portfolio-gradient",
-    glow: "rgba(167, 139, 250, 0.24)",
+  },
+  "Portfolio CMS": {
+    logo: PortfolioLogo,
+    gradient: "portfolio-gradient",
   },
   RateEx: {
     logo: RateExLogo,
     gradient: "rateex-gradient",
-    glow: "rgba(56, 217, 195, 0.24)",
   },
   "Vasitum Dashboard": {
     logo: VasitumLogo,
     gradient: "royal-blue",
-    glow: "rgba(96, 165, 250, 0.25)",
   },
 };
 
@@ -73,6 +67,7 @@ const caseStudyRoutes = {
   vides: "/projects/vides",
   easylearn: "/projects/easylearn",
   portfolio: "/projects/portfolio",
+  "portfolio cms": "/projects/portfolio",
   rateex: "/projects/rateex",
   blogstory: "/projects/blogstory",
   anpr: "/projects/anpr",
@@ -87,14 +82,15 @@ const MotionDiv = motion.div;
 const Projects = () => {
   const { projects } = usePublicContent();
   const navigate = useNavigate();
+  const reducedMotion = useReducedMotion();
 
   return (
     <section id="projects" className="projects-section">
       <div className="projects-container">
         {/* Header */}
         <MotionDiv
-          className="projects-header"
-          initial={{ opacity: 0, y: -20 }}
+          className="section-header projects-header"
+          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
@@ -123,7 +119,7 @@ const Projects = () => {
               const normalizedTitle = normalizeProjectTitle(project.title);
               const caseStudyRoute = caseStudyRoutes[normalizedTitle];
               const projectLogo =
-                ["portfolio", "rateex"].includes(normalizedTitle)
+                ["portfolio", "portfolio cms", "rateex"].includes(normalizedTitle)
                   ? mappedAssets.logo
                   : project.logo || mappedAssets.logo;
               const projectTech = project.tech
@@ -134,7 +130,7 @@ const Projects = () => {
               return (
                 <MotionDiv
                   key={project.id}
-                  className={`project-card glass-card${
+                  className={`project-card${
                     caseStudyRoute ? " project-card--clickable" : ""
                   }${
                     normalizedTitle === "easylearn"
@@ -143,9 +139,6 @@ const Projects = () => {
                   }${
                     normalizedTitle === "vides" ? " project-card--vides" : ""
                   }`}
-                  style={{
-                    "--project-glow": mappedAssets.glow || "rgba(0, 240, 255, 0.2)",
-                  }}
                   onClick={(event) => {
                     if (
                       !caseStudyRoute ||
@@ -155,18 +148,20 @@ const Projects = () => {
                     }
                     navigate(caseStudyRoute);
                   }}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={reducedMotion ? false : { opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  transition={{ duration: 0.5, delay: (index % 2) * 0.08 }}
                 >
-                  {/* Top Gradient Banner Restored */}
+                  {/* Project preview */}
                   <div className={`project-banner ${mappedAssets.gradient}`}>
                     {projectLogo && (
                       <img
                         src={projectLogo}
                         alt={`${project.title} logo`}
                         className="project-logo"
+                        loading="lazy"
+                        decoding="async"
                       />
                     )}
                   </div>

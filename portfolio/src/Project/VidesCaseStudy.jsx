@@ -189,7 +189,7 @@ const VidesCaseStudy = () => {
               <span className="case-study-feature-number">03</span>
               <h3>Modular event detection</h3>
               <p>
-                Separate event checks cover overspeeding, opposite-direction
+                5 separate event checks cover overspeeding, opposite-direction
                 movement, stalling, accidents, and heavy vehicle presence.
               </p>
             </article>

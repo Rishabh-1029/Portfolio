@@ -4,10 +4,10 @@
             "order_index": 0,
             "title": "EasyLearn",
             "period": "November 2025 \u2013 December 2025",
-            "description": "A LLM-based learning app with Quick, Guided, and Deep dive modes. It runs SLMs locally with WebGPU to generate explanation notes and can save lessons to Google Drive.",
+            "description": "LLM-based learning app with 3 modes (Quick, Guided and Deep dive). Generates lesson notes using 3 on-device SLMs (1B\u20133B parameters) via WebGPU, with optional Google Drive saves.",
             "tech": "Python, React, WebLLM, WebGPU, FastAPI, Google Drive API",
             "github": "https://github.com/Rishabh-1029/EasyLearn",
-            "live": "https://easy-learn-ai.netlify.app/",
+            "live": "https://easylearn.rishabhsurana.in/",
             "logo": "/easylearn-logo.svg",
             "id": 2
         },
@@ -15,7 +15,7 @@
             "order_index": 1,
             "title": "TrueDrive",
             "period": "November 2025 \u2013 February 2026",
-            "description": "AI-powered car recommendation system with expense forecasting and EMI analysis for informed car-buying decisions.",
+            "description": "AI-powered car recommendations with expense forecasting and EMI analysis. Ranks 50+ cars by user preferences using content-based KNN.",
             "tech": "Python, ReactJS, FastAPI, Scikit-learn, Pandas, SQL",
             "github": "https://github.com/Rishabh-1029/CarAdvisor-AI",
             "live": "https://truedrive.netlify.app/",
@@ -23,10 +23,10 @@
             "id": 1
         },
         {
-            "order_index": 1,
+            "order_index": 2,
             "title": "VIDES",
             "period": "June 2025 \u2013 July 2025",
-            "description": "Vehicle Intelligent Detection & Event System is a Real-time CV-based traffic monitoring for vehicle detection and event tracking in compliance with NHAI.",
+            "description": "Vehicle Intelligent Detection & Event System for NHAI-compliant, real-time computer vision monitoring. Supports vehicle detection and tracking, 5 traffic event checks, live monitoring, session analytics and downloadable reports.",
             "tech": "Python, PyTorch, OpenCV, YOLO, Faster R-CNN, DeepSORT",
             "github": "https://github.com/Rishabh-1029/VIDES",
             "live": "",
@@ -35,6 +35,28 @@
         },
         {
             "order_index": 3,
+            "title": "RateEx",
+            "period": "In development",
+            "description": "Rate-limiting infrastructure for services with an analytics dashboard. Currently in development.",
+            "tech": "Python, FastAPI, React, PostgreSQL, MongoDB",
+            "github": "https://github.com/Rishabh-1029/rate-limiter",
+            "live": null,
+            "logo": null,
+            "id": 7
+        },
+        {
+            "order_index": 4,
+            "title": "Portfolio CMS",
+            "period": "Ongoing",
+            "description": "Full-stack portfolio and CMS platform with a protected admin dashboard, publishing tools, analytics, and a contact inbox.",
+            "tech": "React 19, Vite, FastAPI, SQLAlchemy, SQLite, PostgreSQL, JWT, Markdown, Mermaid",
+            "github": "https://github.com/Rishabh-1029/Portfolio",
+            "live": "https://rishabh-surana.netlify.app/",
+            "logo": null,
+            "id": 8
+        },
+        {
+            "order_index": 5,
             "title": "ANPR",
             "period": "August 2025",
             "description": "Real-time Automatic Number Plate Recognition system for vehicles to enhance Traffic Management Systems with efficient license plate detection.",
@@ -43,28 +65,6 @@
             "live": "https://anpr-zh5c.onrender.com",
             "logo": null,
             "id": 4
-        },
-        {
-            "order_index": 4,
-            "title": "BlogStory",
-            "period": "December 2024",
-            "description": "High-performance backend API built using FastAPI that supports user authentication, blog management, and secure token-based access using JWT.",
-            "tech": "Python, FastAPI, SQLAlchemy, JWT, Pydantic, Uvicorn",
-            "github": "https://github.com/Rishabh-1029/BlogStory",
-            "live": "https://blog-story.onrender.com/docs",
-            "logo": null,
-            "id": 5
-        },
-        {
-            "order_index": 5,
-            "title": "Vasitum-Dashboard",
-            "period": "June 2024",
-            "description": "A functional React dashboard according to a specific Figma design created as part of an on-site internship training task at Vasitum Tech.",
-            "tech": "HTML, CSS, JavaScript, EasyOCR, ReactJS, REST API",
-            "github": "https://github.com/Rishabh-1029/Vasitum-dashboard",
-            "live": "https://vasitum-rishabh-dashboard.netlify.app/",
-            "logo": null,
-            "id": 6
         }
     ],
     "experiences": [
@@ -73,7 +73,7 @@
             "role": "Software Engineer",
             "company": "Nervesparks India Private Limited",
             "period": "February 2026 - Present",
-            "description": "[  \"Architecting scalable backend systems and integrating AI into production infrastructure\", \"Building and designing a scalable AutoML system capable of performing complex machine learning and standard statistical analysis\", \"Researched, designed, and developed an MAF-based ML inference engine for scalable model execution and analytical workloads\",\n\"Conducted comprehensive LLM benchmarking and designed a testing infrastructure aligned with the organisation's internal model evaluation structure\", \"Designed and developed a scalable PII redaction and restoration engine capable of processing both text- and image-based formats\", \"Designed and developed a scalable conversational data processing engine supporting emails, tickets, and messages\", \"Focusing on high-throughput data processing and secure integrations\", \"Understanding and applying rigorous engineering standards by enforcing comprehensive documentation\", \"Bridging the gap between raw AI capabilities and user-facing product ecosystems\" ]",
+            "description": "[\"Architect scalable backend systems and integrate AI into production infrastructure.\", \"Built a scalable AutoML platform supporting 6 ML problem types, 18 algorithms and 16 standard statistical analyses.\", \"Researched, designed and built an MAF-based inference engine for scalable ML execution and analytical workloads.\", \"Benchmarked LLMs and designed testing infrastructure aligned with internal model evaluation.\", \"Built a scalable PII redaction and restoration engine for text and images. Achieved 92% text redaction coverage and 83% mAP across 6 image PII classes.\", \"Built a scalable conversational data processing engine for emails, tickets and messages.\", \"Focus on high-throughput data processing and secure integrations.\", \"Maintain engineering standards through comprehensive technical documentation.\", \"Translate AI capabilities into user-facing products.\"]",
             "id": 3
         },
         {
@@ -81,7 +81,7 @@
             "role": "Freelance Full-Stack Developer",
             "company": "NextEdge Talents",
             "period": "2026",
-            "description": "[\n  \"Built and deployed the NextEdge Talents B2B recruitment platform end-to-end, handling frontend, backend integrations, SEO, and production deployment.\",\n  \"Developed a responsive and modern web experience using Next.js, TypeScript, Tailwind CSS, and Framer Motion with reusable components and validated enquiry/application forms.\",\n  \"Implemented backend API routes for contact enquiries and candidate applications with automated email notifications using Nodemailer and Gmail SMTP.\",\n  \"Optimised the platform for search visibility with structured metadata, JSON-LD, canonical URLs, sitemap, robots.txt, and Open Graph integration.\",\n  \"Managed production deployment on Vercel with Git-based automated deployments.\"\n]",
+            "description": "[\"Built and deployed the NextEdge Talents B2B recruitment platform end-to-end, covering frontend, backend integrations and SEO.\", \"Built responsive UI with Next.js, TypeScript, Tailwind CSS and Framer Motion, reusable components and validated enquiry/application forms.\", \"Implemented API routes for enquiries and candidate applications, with automated email notifications via Nodemailer and Gmail SMTP.\", \"Optimised SEO with structured metadata, JSON-LD, canonical URLs, a sitemap, robots.txt and Open Graph.\", \"Managed production on Vercel with automated Git-based deployments.\"]",
             "id": 4
         },
         {
@@ -89,7 +89,7 @@
             "role": "AI INTERN",
             "company": "Comvision India Ltd.",
             "period": "June 2025 \u2013 August 2025",
-            "description": "[\"Contributed to real-time traffic & toll plaza monitoring systems\", \"Developed computer vision models achieving 82%+ mAP with an average IoU > 0.60 for vehicle detection and ATMS applications\", \"Developed Python backend modules for LiDAR-based image generation to enable vehicle type detection\", \"Created FastAPI services for scalable production-ready integration\"]",
+            "description": "[\"Contributed to real-time traffic and toll plaza monitoring systems.\", \"Built computer vision models for vehicle detection and ATMS, achieving 82%+ mAP and average IoU > 0.60.\", \"Developed Python backend modules for LiDAR-based image generation supporting vehicle type detection.\", \"Created FastAPI services for scalable, production-ready integration.\"]",
             "id": 1
         },
         {
@@ -97,7 +97,7 @@
             "role": "WEB DEVELOPMENT INTERN",
             "company": "Vasitum Tech (Maven Workforce)",
             "period": "June 2024 \u2013 July 2024",
-            "description": "[{\"text\": \"Developed 10+ live and 3+ upcoming modules with ReactJS\"}, {\"text\": \"Optimized UI components & integrated REST APIs across multiple features\"}, {\"text\": \"Debugged and improved application stability, reducing deployment issues\"}, {\"text\": \"Delivered a production-ready savings management feature to demonstrate the cost-benefit value proposition of the Vasitum platform\", \"link\": \"https://vasitum.com/savings\", \"linkText\": \"vasitum.com/savings\"}]",
+            "description": "[{\"text\": \"Developed 10+ live and 3+ upcoming ReactJS modules.\"}, {\"text\": \"Optimized UI components and integrated REST APIs across multiple features during 250+ development hours.\"}, {\"text\": \"Debugged application issues, improving stability and reducing deployment problems.\"}, {\"text\": \"Delivered a production-ready savings management feature demonstrating Vasitum\u2019s cost-benefit value.\", \"link\": \"https://vasitum.com/savings\", \"linkText\": \"vasitum.com/savings\"}]",
             "id": 2
         }
     ],

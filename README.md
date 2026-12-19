@@ -9,7 +9,7 @@ A full-stack personal portfolio with a React public site, a FastAPI content API,
 ## Highlights
 
 - Glassmorphism portfolio UI with responsive project, achievement, and education sections.
-- Eight dedicated project case studies with project context, technical details, and source or live-demo links where available.
+- Six featured project case studies with project context, technical details, and source or live-demo links where available.
 - Subtle animated solar-system artwork in the hero, with a quiet background area around it and reduced-motion support.
 - Crawler-readable project and experience metadata, including Open Graph, Twitter cards, Schema.org JSON-LD, and a no-JavaScript content fallback.
 - Database-backed content and a protected admin dashboard for managing portfolio data.
@@ -33,7 +33,7 @@ A full-stack personal portfolio with a React public site, a FastAPI content API,
 
 ## Project Case Studies & Metadata
 
-Each featured project has a dedicated route under `/projects/`. Case studies are available for TrueDrive, RateEx, Portfolio, EasyLearn, VIDES, BlogStory, ANPR, and Vasitum Dashboard. Live demos are embedded where available; otherwise, the case study links to the project source.
+Each featured project has a dedicated route under `/projects/`. Featured case studies cover EasyLearn, TrueDrive, VIDES, RateEx, Portfolio CMS, and ANPR. Live demos are embedded where available; otherwise, the case study links to the project source.
 
 The initial HTML in `portfolio/index.html` includes social preview tags and Schema.org data for the project list, case-study routes, repositories, live apps, and professional experience. A `<noscript>` section provides a concise portfolio and experience summary when JavaScript is unavailable.
 

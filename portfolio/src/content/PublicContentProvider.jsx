@@ -4,7 +4,7 @@ import { API_BASE_URL } from "../api.js";
 import { fallbackContent } from "./fallbackContent.js";
 import { PublicContentContext } from "./usePublicContent.js";
 
-const CACHE_KEY = "rishabh-portfolio-public-content-v2";
+const CACHE_KEY = "rishabh-portfolio-public-content-v7";
 const DEFAULT_REFRESH_DELAY_MS = 700;
 const DEFAULT_REQUEST_TIMEOUT_MS = 12000;
 
@@ -161,7 +161,7 @@ const getPublicJson = async (path, signal) => {
 const settledValue = (result, fallback) =>
   result.status === "fulfilled" ? result.value : fallback;
 
-const fetchLegacyPublicContent = async (signal) => {
+const fetchLegacyPublicContent = async (signal, previousContent) => {
   const [projects, skills, experiences, blogs] = await Promise.allSettled([
     getPublicJson("/api/projects", signal),
     getPublicJson("/api/skills", signal),
@@ -170,19 +170,19 @@ const fetchLegacyPublicContent = async (signal) => {
   ]);
 
   return {
-    projects: settledValue(projects, []),
-    skills: settledValue(skills, []),
-    experiences: settledValue(experiences, []),
-    blogs: settledValue(blogs, []),
+    projects: settledValue(projects, previousContent.projects),
+    skills: settledValue(skills, previousContent.skills),
+    experiences: settledValue(experiences, previousContent.experiences),
+    blogs: settledValue(blogs, previousContent.blogs),
   };
 };
 
-const fetchPublicContent = async (signal) => {
+const fetchPublicContent = async (signal, previousContent) => {
   try {
     return await getPublicJson("/api/public-content", signal);
   } catch (error) {
     if (error?.response?.status === 404) {
-      return fetchLegacyPublicContent(signal);
+      return fetchLegacyPublicContent(signal, previousContent);
     }
     throw error;
   }
@@ -202,7 +202,10 @@ export const PublicContentProvider = ({ children }) => {
       setIsRefreshing(true);
 
       try {
-        const latestContent = await fetchPublicContent(controller.signal);
+        // Legacy API requests can fail independently. Keep the last available
+        // content for those sections while accepting successful empty lists.
+        const previousContent = normalizeContent(readCache() || DEFAULT_CONTENT);
+        const latestContent = await fetchPublicContent(controller.signal, previousContent);
         // A successful API response is authoritative, including empty sections.
         const syncedContent = normalizeContent(latestContent);
 

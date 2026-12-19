@@ -131,7 +131,7 @@ const Contact = () => {
   return (
     <section id="contact" className="contact-section">
       <div className="contact-container">
-        <div className="contact-header">
+        <div className="section-header contact-header">
           <h2>
             GET IN <span className="gradient-text">TOUCH</span>
           </h2>

@@ -13,7 +13,7 @@ const Education = () => {
       location: "Delhi, India",
       period: "2013 - 2021",
       icon: schoolLogo,
-      accent: "#38bdf8",
+      accent: "var(--primary-accent)",
     },
     {
       title: "12th Grade",
@@ -22,23 +22,23 @@ const Education = () => {
       location: "Delhi, India",
       period: "2013 - 2021",
       icon: schoolLogo,
-      accent: "#22c55e",
+      accent: "var(--primary-accent)",
     },
     {
       title: "B.Tech CSE (AI & ML)",
-      score: "CGPA 8.71",
+      score: "CGPA 8.66",
       school: "Bennett University",
       location: "Greater Noida, Uttar Pradesh, India",
       period: "2022 - 2026",
       icon: bennettLogo,
-      accent: "#a78bfa",
+      accent: "var(--secondary-accent)",
     },
   ];
 
   return (
     <section id="education" className="education-section">
       <div className="education-container">
-        <div className="education-header">
+        <div className="section-header education-header">
           <h2>
             <span className="gradient-text">EDUCATION</span>
           </h2>
@@ -56,7 +56,7 @@ const Education = () => {
             >
               <div className="education-card-top">
                 <div className="education-icon">
-                  <img src={edu.icon} alt={`${edu.school} logo`} />
+                  <img src={edu.icon} alt={`${edu.school} logo`} loading="lazy" decoding="async" />
                 </div>
               </div>
               <div className="education-credential">

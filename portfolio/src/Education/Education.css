@@ -1,249 +1,62 @@
-.education-section {
-  padding: 6rem 5%;
-  color: var(--text-primary);
-  position: relative;
-  z-index: 10;
-}
-
-.education-container {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.education-header {
-  text-align: center;
-  margin-bottom: 5rem;
-}
-
-.education-header h2 {
-  font-size: clamp(2.5rem, 4vw, 3.5rem);
-  font-weight: 800;
-  color: var(--text-primary);
-  margin-bottom: 1rem;
-}
-
-.education-header p {
-  font-size: 1.15rem;
-  color: var(--text-secondary);
-  max-width: 700px;
-  margin: auto;
-  line-height: 1.6;
-}
-
 .education-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-  align-items: stretch;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--divider);
 }
-
 .education-card {
-  --education-accent: var(--primary-accent);
-  min-height: 370px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  background: var(--glass-bg);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid var(--glass-border);
-  border-top: 1px solid var(--glass-border-highlight);
-  border-left: 1px solid var(--glass-border-highlight);
-  border-radius: 16px;
-  padding: 2.25rem 1.75rem 1.5rem;
-  text-align: center;
-  transition:
-    transform 0.35s ease,
-    border-color 0.35s ease,
-    box-shadow 0.35s ease,
-    background 0.35s ease;
-  box-shadow:
-    0 8px 32px 0 rgba(0, 0, 0, 0.4),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+  padding: 2rem clamp(1rem, 3vw, 2.75rem);
+  gap: .8rem;
 }
-
-.education-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--education-accent) 10%, transparent),
-    transparent 44%
-  );
-  opacity: 0.75;
-  pointer-events: none;
-}
-
-.education-card::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: linear-gradient(
-    90deg,
-    var(--education-accent),
-    var(--secondary-accent)
-  );
-  opacity: 0.85;
-}
-
-.education-card:hover {
-  transform: translateY(-6px);
-  background: rgba(18, 18, 26, 0.48);
-  box-shadow:
-    0 15px 45px 0 rgba(0, 0, 0, 0.6),
-    0 0 18px 0 color-mix(in srgb, var(--education-accent) 20%, transparent),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
-  border-color: color-mix(
-    in srgb,
-    var(--education-accent) 36%,
-    rgba(255, 255, 255, 0.16)
-  );
-}
-
-.education-card-top,
-.education-credential,
-.education-score,
-.location {
-  position: relative;
-  z-index: 1;
-}
-
-.education-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1.4rem;
-}
-
+.education-card:first-child { padding-left: 0; }
+.education-card + .education-card { border-left: 1px solid var(--divider); }
 .education-icon {
-  width: 78px;
-  height: 78px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  background: color-mix(
-    in srgb,
-    var(--education-accent) 12%,
-    rgba(255, 255, 255, 0.045)
-  );
-  border: 1px solid color-mix(in srgb, var(--education-accent) 30%, transparent);
-  transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease,
-    border-color 0.35s ease;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  background: var(--logo-surface);
+  padding: 7px;
 }
-
-.education-card:hover .education-icon {
-  transform: translateY(-4px) scale(1.04);
-  border-color: var(--education-accent);
-  box-shadow: 0 0 18px
-    color-mix(in srgb, var(--education-accent) 30%, transparent);
-}
-
 .education-icon img {
-  width: 60px;
-  height: 60px;
+  max-height: 100%;
   object-fit: contain;
-  background: white;
-  border-radius: 50%;
-  padding: 4px;
 }
-
-.education-period {
-  margin: 0.55rem 0 0;
-  color: var(--text-muted);
-  font-size: 0.86rem;
-  font-weight: 500;
+.education-credential h3 {
+  font-size: clamp(1.45rem, 2vw, 2rem);
+  margin-bottom: .5rem;
 }
-
-.education-credential {
-  min-height: 112px;
-}
-
-.education-card h3 {
-  margin: 0;
-  font-size: 1.45rem;
-  line-height: 1.28;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.education-school {
-  margin: 0.6rem 0 0;
+.education-school, .education-period, .location {
   color: var(--text-secondary);
-  font-size: 1.1rem;
-  font-weight: 600;
-  line-height: 1.45;
+  font-size: .9rem;
 }
-
 .education-score {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 0.7rem 0 1.5rem;
+  margin-top: auto;
+  padding-top: .6rem;
 }
-
 .education-score strong {
-  color: var(--education-accent);
-  font-size: 1.7rem;
-  font-weight: 720;
-  line-height: 1;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  color: var(--primary-accent);
+  font-size: clamp(2rem, 3vw, 3rem);
+  letter-spacing: -.06em;
 }
-
-.education-score span {
-  margin-top: 0.45rem;
-  color: var(--text-muted);
-  font-size: 2rem;
-}
-
-.education-score::after {
-  content: "";
-  width: 42px;
-  height: 2px;
-  margin-top: 0.9rem;
-  background: linear-gradient(
-    90deg,
-    var(--education-accent),
-    var(--secondary-accent)
-  );
-  transition: width 0.35s ease;
-}
-
-.education-card:hover .education-score::after {
-  width: 68px;
-}
-
 .location {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  margin: auto 0 0;
-  padding-top: 1.15rem;
-  border-top: 1px solid var(--glass-border);
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  line-height: 1.45;
+  align-items: baseline;
+  gap: .5rem;
+  line-height: 1.4;
 }
-
 .location svg {
-  color: var(--education-accent);
+  flex-shrink: 0;
+  color: var(--text-muted);
 }
-
-@media (max-width: 768px) {
-  .education-section {
-    padding: 4rem 5%;
-  }
-  .education-header {
-    margin-bottom: 3rem;
-  }
-  .education-card {
-    min-height: auto;
+@media (max-width: 700px) {
+  .education-grid { grid-template-columns: 1fr; }
+  .education-card, .education-card:first-child { padding: 1.6rem 0; }
+  .education-card + .education-card {
+    border-left: 0;
+    border-top: 1px solid var(--divider);
   }
 }

@@ -290,6 +290,7 @@ const EasyLearnCaseStudy = () => {
               </article>
             </div>
             <p className="case-study-models-note">
+              The 3 on-device model options range from 1B–3B parameters.
               WebLLM downloads the selected model the first time it is used and
               caches it for later sessions. Generation speed and WebGPU support
               depend on the browser and device.
