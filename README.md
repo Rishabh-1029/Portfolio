@@ -2,7 +2,7 @@
 
 A full-stack personal portfolio with a React public site, a FastAPI content API, and a protected admin dashboard. Content, projects, blogs, experience, and contact messages are managed through the backend rather than hard-coded into the deployed site.
 
-**Live site:** [rishabh-surana.netlify.app](https://rishabh-surana.netlify.app/)
+**Live site:** [www.rishabhsurana.in/](https://rishabhsurana.in/)
 
 ---
 
