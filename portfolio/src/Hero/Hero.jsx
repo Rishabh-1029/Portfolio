@@ -1,11 +1,12 @@
 import "./Hero.css";
-import profileImg from "../assets/profile.jpg";
-import profileSmall from "../assets/profile-800.jpg";
+import { lazy, Suspense } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { FaArrowDown, FaArrowRight } from "react-icons/fa";
 import TaglineStrip from "../TaglineStrip";
-import AbstractRibbon from "./AbstractRibbon";
+import SDLCMap from "../SDLC/SDLCMap";
 
+const EngineeringScene = lazy(() => import("./EngineeringScene"));
+const HERO_VISUAL = "engineering";
 const MotionDiv = motion.div;
 
 const Hero = () => {
@@ -56,25 +57,20 @@ const Hero = () => {
           </div>
         </MotionDiv>
 
-        {/* Profile IMAGE */}
+        {/* Switch HERO_VISUAL to "sdlc" to restore the lifecycle map. */}
         <MotionDiv
           className="hero-image"
           initial={reducedMotion ? false : { opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
         >
-          <AbstractRibbon />
-          <div className="profile-frame">
-            <img
-              src={profileSmall}
-              srcSet={`${profileSmall} 800w, ${profileImg} 1254w`}
-              sizes="(max-width: 760px) 170px, (max-width: 1600px) 22vw, 350px"
-              alt="Rishabh Surana"
-              width="1254"
-              height="1254"
-              fetchPriority="high"
-            />
-          </div>
+          {HERO_VISUAL === "sdlc" ? (
+            <SDLCMap />
+          ) : (
+            <Suspense fallback={<div className="hero-visual-loading" aria-hidden="true" />}>
+              <EngineeringScene reducedMotion={reducedMotion} />
+            </Suspense>
+          )}
         </MotionDiv>
       </div>
       <TaglineStrip />
