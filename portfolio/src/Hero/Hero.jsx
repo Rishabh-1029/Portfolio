@@ -46,12 +46,12 @@ const Hero = () => {
               View Projects <FaArrowDown aria-hidden="true" />
             </a>
             <a
-              href="https://drive.google.com/uc?export=download&id=1nM729CremlCaPDt--d75wJFrxIE6lZ4h"
+              href="https://drive.google.com/file/d/1nM729CremlCaPDt--d75wJFrxIE6lZ4h/view"
               target="_blank"
               rel="noopener noreferrer"
               className="btn secondary glass-button"
             >
-              Download Resume <FaArrowRight aria-hidden="true" />
+              View Resume <FaArrowRight aria-hidden="true" />
             </a>
           </div>
         </MotionDiv>
